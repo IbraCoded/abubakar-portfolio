@@ -747,8 +747,71 @@ export const projects = [
   // Newest first.
 
   {
-    slug: "ogba-pupa",
+    slug: "makarantar-inuwa",
     number: "05",
+    title: "Makarantar Inuwa",
+    subtitle: "The school of shade",
+    categories: ["sketches"],
+    featured: false,
+    year: "",
+    location: "The Sahel",
+    summary:
+      "A school for the Sahel that answers the sun with architecture rather than air conditioning, beneath a double roof inspired by a spider’s web.",
+    cover: {
+      src: "sketches/makarantar-inuwa-render",
+      position: "50% 55%", // frame the card on the building rather than the sky
+      alt: "Visualisation of an earth-walled school beneath a sweeping, upswept double roof, with pupils in the paved yard",
+    },
+    hero: {
+      src: "sketches/makarantar-inuwa-render",
+      alt: "Visualisation of the school seen from its corner: a roof rising to a central peak and sweeping up at the edges, held on steel trusses above a lower ceiling, earthen walls and a shaded veranda, with pupils walking across the paved yard between trees",
+    },
+    meta: [
+      ["Type", "Sketch and visualisation"],
+      ["Series", "Sketch Week 19"],
+      ["Programme", "School"],
+      ["Location", "The Sahel"],
+      ["Medium", "Pen on paper; digital visualisation"],
+    ],
+    blocks: [
+      {
+        type: "split",
+        heading: "The school of shade",
+        body: [
+          "In the Sahel, the sun is the biggest challenge a classroom faces. Makarantar Inuwa, Hausa for “the school of shade”, answers it with architecture rather than air conditioning.",
+          "The building is covered by two roofs. The upper roof takes the full force of the sun, casting deep shade over the classrooms and the veranda around them. Between it and the lower ceiling is an open air gap. Hot air rises into this gap and escapes at the edges, carrying heat away before it reaches the children below. Steel trusses span the gap, holding both layers together.",
+        ],
+        image: {
+          src: "sketches/makarantar-inuwa-sketch",
+          alt: "Black pen sketch of the school from its corner, with a crosshatched roof sweeping up to a central peak, on paper taped to a wooden table with glasses above and a pen below",
+          caption: "Original pen sketch",
+        },
+      },
+      {
+        type: "text",
+        heading: "A roof like a web",
+        body: [
+          "The roof’s form is inspired by a spider’s web. Its surfaces stretch from a single central apex and sweep upward at the edges, like silk pulled taut between anchor points. The upswept edges also open the gap to the breeze.",
+          "Below, earthen walls made from local soil absorb the daytime heat. Tall louvred openings let cross-breezes move through every classroom. The materials are simple and local, so the school can be built and maintained by the community it serves.",
+          "The project is inspired by the work of Francis Kéré, whose schools in Burkina Faso showed that the most sustainable building in a hot climate is one that breathes.",
+          "A school where learning happens in the shade.",
+        ],
+      },
+      {
+        type: "image",
+        size: "medium",
+        image: {
+          src: "sketches/makarantar-inuwa-board",
+          alt: "Presentation board titled Makarantar Inuwa, The school of shade, over the visualisation, with a small drawing of the sketch labelled Sketch Week 19",
+          caption: "Presentation board",
+        },
+      },
+    ],
+  },
+
+  {
+    slug: "ogba-pupa",
+    number: "06",
     title: "Ọgbà Pupa",
     plainTitle: "Ogba Pupa",
     subtitle: "The Red Garden",
@@ -809,7 +872,7 @@ export const projects = [
 
   {
     slug: "learning-threshold",
-    number: "06",
+    number: "07",
     title: "The Learning Threshold",
     subtitle: "An African contemporary educational hub",
     categories: ["sketches"],
@@ -876,7 +939,7 @@ export const projects = [
 
   {
     slug: "woven-opera-house",
-    number: "07",
+    number: "08",
     title: "The Woven Opera House",
     subtitle: "A 1,000-seat opera house woven like a basket",
     categories: ["sketches", "cultural"],
@@ -992,7 +1055,7 @@ export const projects = [
 
   {
     slug: "ile-amo",
-    number: "08",
+    number: "09",
     title: "Ilé Amọ̀",
     plainTitle: "Ile Amo",
     subtitle: "The House of Clay",
@@ -1051,33 +1114,33 @@ export const projects = [
     ],
   },
 
-  sketch({ number: "09", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
+  sketch({ number: "10", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with a tall curved wall sweeping down to the ground beside a tree" }),
 
-  sketch({ number: "10", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
+  sketch({ number: "11", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with three tall arched windows beside a gridded block, drawn above hatched ground" }),
 
-  sketch({ number: "11", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
+  sketch({ number: "12", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
     alt: "Sketch of rounded window forms set into a sloping hillside" }),
 
-  sketch({ number: "12", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
+  sketch({ number: "13", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
     alt: "Pencil sketch of a circular radial plan divided into wedge-shaped rooms" }),
 
-  sketch({ number: "13", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
+  sketch({ number: "14", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
     alt: "Sketch of an S-shaped folded building form with textured surfaces" }),
 
-  sketch({ number: "14", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
+  sketch({ number: "15", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
     alt: "Sketch of a row of sail-like curved roof shells" }),
 
-  sketch({ number: "15", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "16", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tower of stacked, staggered floor plates" }),
 
-  sketch({ number: "16", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "17", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Small sketch of a tower with twisting, wave-like floor edges" }),
 
-  sketch({ number: "17", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "18", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tall ribbed, pod-shaped tower" }),
 
-  sketch({ number: "18", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
+  sketch({ number: "19", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
     alt: "Sketch of an angular corner building with annotations" }),
 ];

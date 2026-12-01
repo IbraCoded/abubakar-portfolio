@@ -1747,6 +1747,149 @@ main:focus {
   }
 }
 
+/* ---------- motion ----------
+   All of it is off when the visitor prefers reduced motion. The .rv classes are added by
+   site.js, so nothing is ever hidden if the script fails to load. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* titles rise into place on load */
+  @keyframes title-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.45em);
+      clip-path: inset(-20% -5% 100% -5%);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      clip-path: inset(-20% -5% -25% -5%);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  .hero-name span,
+  .page-title {
+    animation: title-rise 1.1s var(--ease) backwards;
+  }
+  .hero-name span:nth-child(2) {
+    animation-delay: 0.14s;
+  }
+  .hero .eyebrow,
+  .page-intro .eyebrow,
+  .page-intro .lede,
+  .project-subtitle,
+  .project-number,
+  .hero-intro,
+  .hero-actions,
+  .values li {
+    animation: fade-up 0.8s var(--ease) 0.25s backwards;
+  }
+  .hero .hero-intro { animation-delay: 0.4s; }
+  .hero .hero-actions { animation-delay: 0.52s; }
+  .values li:nth-child(1) { animation-delay: 0.64s; }
+  .values li:nth-child(2) { animation-delay: 0.72s; }
+  .values li:nth-child(3) { animation-delay: 0.8s; }
+  .values li:nth-child(4) { animation-delay: 0.88s; }
+
+  /* home image settles, then drifts gently while scrolling */
+  @keyframes hero-settle {
+    from { scale: 1.18; }
+  }
+  @keyframes hero-drift {
+    to { translate: 0 4%; }
+  }
+  .hero-media img {
+    scale: 1.08;
+    animation: hero-settle 1.8s var(--ease) backwards;
+  }
+  @supports (animation-timeline: scroll()) {
+    .hero-media img {
+      animation: hero-settle 1.8s var(--ease) backwards, hero-drift linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 100vh;
+    }
+    /* reading progress on project pages */
+    @keyframes progress {
+      from { transform: scaleX(0); }
+    }
+    body:has(.project) .site-header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  /* text lifts and images unveil as they scroll into view */
+  .rv-text {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.8s var(--ease) calc(var(--i, 0) * 80ms), transform 0.8s var(--ease) calc(var(--i, 0) * 80ms);
+  }
+  .rv-text.in {
+    opacity: 1;
+    transform: none;
+  }
+  .rv-image .card-media,
+  .rv-image > .zoom img,
+  .rv-image > img {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.15, 1) calc(var(--i, 0) * 110ms);
+  }
+  .rv-image.in .card-media,
+  .rv-image.in > .zoom img,
+  .rv-image.in > img {
+    clip-path: inset(0);
+  }
+  .rv-image .card-media img {
+    scale: 1.14;
+    transition: scale 1.6s var(--ease) calc(var(--i, 0) * 110ms), transform 0.9s var(--ease);
+  }
+  .rv-image.in .card-media img {
+    scale: 1;
+  }
+  .card-link:hover .card-media img {
+    transform: scale(1.05);
+  }
+
+  /* cards re-enter when a filter is chosen */
+  .card.is-entering {
+    animation: fade-up 0.6s var(--ease) calc(var(--i, 0) * 60ms) backwards;
+  }
+
+  /* moving between pages: cross-fade, and the clicked card grows into the project image */
+  @view-transition {
+    navigation: auto;
+  }
+  .project-hero img {
+    view-transition-name: project-image;
+  }
+  .site-header {
+    view-transition-name: site-header;
+  }
+  ::view-transition-group(project-image) {
+    animation-duration: 0.6s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.15, 1);
+  }
+  ::view-transition-old(project-image),
+  ::view-transition-new(project-image) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* lightbox */
+  .lightbox.is-open .lb-stage img {
+    animation: fade-up 0.45s var(--ease);
+  }
+}
+
 /* ---------- print (CV page prints cleanly) ---------- */
 @media print {
   .site-header,

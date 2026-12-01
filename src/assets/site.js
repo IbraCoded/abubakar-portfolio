@@ -59,6 +59,46 @@
     }
   }
 
+  /* ---------- motion: text lifts, images unveil, cards stagger ---------- */
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const GROUPS = [
+      [".block-heading, .block .prose > *, .parts-list > li, .key-list > li, .swatches > li, .cta-title, .cta-actions, .section-title", "rv-text"],
+      [".card, .block .figure", "rv-image"],
+    ];
+    const io = new IntersectionObserver(
+      (entries) => {
+        let i = 0;
+        entries.forEach((entry) => {
+          // anything already scrolled past is shown too
+          if (!entry.isIntersecting && entry.boundingClientRect.bottom > 0) return;
+          if (!entry.target.offsetParent) return; // filtered out: wait until it is shown
+          entry.target.style.setProperty("--i", String(Math.min(i++, 5)));
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    GROUPS.forEach(([selector, cls]) =>
+      $$(selector).forEach((el) => {
+        if (el.closest(".project-hero")) return;
+        el.classList.add(cls);
+        io.observe(el);
+      })
+    );
+    // keyboard users: never leave focus on something still hidden
+    document.addEventListener("focusin", (e) => e.target.closest?.(".rv-text, .rv-image")?.classList.add("in"));
+
+    // the clicked card's image grows into the project page's main image
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest?.(".card-link");
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      $$(".card-media img").forEach((im) => (im.style.viewTransitionName = ""));
+      const im = $(".card-media img", link);
+      if (im) im.style.viewTransitionName = "project-image";
+    });
+  }
+
   /* ---------- work filters ---------- */
   const filterBar = $("[data-filters]");
   const grid = $("[data-filter-grid]");
@@ -73,7 +113,15 @@
       cards.forEach((card) => {
         const match = cat === "all" || card.dataset.categories.split(" ").includes(cat);
         card.hidden = !match;
-        if (match) shown++;
+        card.classList.remove("is-entering");
+        if (match) {
+          if (updateUrl && !reduceMotion) {
+            void card.offsetWidth; // restart the animation
+            card.style.setProperty("--i", String(Math.min(shown, 8)));
+            card.classList.add("is-entering");
+          }
+          shown++;
+        }
       });
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === cat)));
       if (status) {
