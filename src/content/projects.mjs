@@ -10,6 +10,9 @@
  *   public/images/projects/<folder>/<name>-sm.webp   (small, optional)
  * Use tools/optimize-images.mjs to create both from your original files.
  *
+ * Optional `award` (e.g. "First runner-up") shows a badge on the project's card and lists it under Awards on the CV;
+ * `awardDetail` names the competition there.
+ *
  * Page content is a list of `blocks`. Available block types:
  *   { type: "text", heading, body: ["paragraph", ...], list: ["item", ...] }
  *   { type: "image", image: {src, alt, caption}, size: "full" | "wide" | "medium" | "narrow" }
@@ -53,8 +56,186 @@ function sketch({ number, slug, title, subtitle, medium, alt, image = slug, year
 
 export const projects = [
   {
-    slug: "ile-akekoo",
+    slug: "gidan-birji",
     number: "01",
+    title: "Gidan Birji",
+    subtitle: "An earth-block home built one month at a time",
+    categories: ["housing", "competition"],
+    featured: true,
+    award: "First runner-up",
+    awardDetail: "FutureForms Africa × Dachspace Studios Student Design Competition 2026",
+    year: "2026",
+    location: "Kano, Nigeria",
+    summary:
+      "An earth-block home that a Kano family builds on one salary, one month at a time — first runner-up in the FutureForms Africa × Dachspace Studios Student Design Competition.",
+    cover: {
+      src: "gidan-birji/exterior-view",
+      alt: "Corner view of a single-storey earth-block house with a band of vent blocks under an overhanging metal roof and a verandah where a woman sits",
+    },
+    hero: {
+      src: "gidan-birji/exterior-hero",
+      alt: "Visualisation of Gidan Birji: a single-storey home of laterite earth blocks with a row of vent blocks beneath a low metal roof, a raised verandah where a woman sits, a man in a kaftan crossing the yard and children playing by a shade tree and vegetable beds",
+    },
+    meta: [
+      ["Type", "Affordable family home"],
+      ["Award", "First runner-up"],
+      ["Context", "FutureForms Africa × Dachspace Studios Student Design Competition"],
+      ["Location", "Kano, Nigeria"],
+      ["Year", "2026"],
+      ["Role", "Designer and visualiser"],
+      ["Site", "18 × 18 m half plot"],
+      ["Floor area", "51.4 m², sleeps 4–5"],
+      ["Budget", "₦3,000,000 — ₦125,000 a month for 24 months"],
+      ["Team", "D.A.D.A Design Team: Abubakar Adeshina and Abdulraheem Bukola Durosinlorun"],
+    ],
+    blocks: [
+      {
+        type: "text",
+        heading: "Overview",
+        body: [
+          "Gidan Birji is an earth-block home that a Kano family builds on one salary, one month at a time. It was our entry to the 2026 FutureForms Africa × Dachspace Studios Student Design Competition, where it placed second.",
+          "The brief started from a hard number. With an average home in Nigeria costing ₦20–40 million, most families cannot dream of building one. The challenge was to design a home that a family of four or five earning ₦250,000 a month could build by saving half of their income for two years: ₦3 million in total.",
+        ],
+      },
+      {
+        type: "text",
+        heading: "A promise of home",
+        body: [
+          "For Mr Sanni Abubakar, owning a home is a dream shaped by a difficult childhood. Growing up as an Almajiri in Kaduna, he experienced hunger, uncertainty and the hardship of not having a permanent place to call home. As a teenager, he was taken in by the father of the woman who would later become his wife. Recognising his potential, the older man gave him an opportunity to build a better life.",
+          "Today, Mr Sanni is a teacher in a private school, while his wife, Mrs Sanni Aisha, earns a living selling fruits in a popular market. Together, they are raising two boys, aged 10 and 12, with the hope of giving them a more secure childhood than the one their father experienced.",
+          "Their journey took an unexpected turn when Aisha’s father became seriously ill. The couple exhausted their accumulated savings towards his medical treatment, but sadly, he passed away. Before his death, he revealed that he had willed a piece of land to them and asked Mr Sanni to develop it within 24 months.",
+          "Now, with their savings depleted, the Sannis face the challenge of building a functional family home with a budget of ₦3 million.",
+          "For Mr Sanni, this is more than an opportunity to own a house. It is a chance to honour the man who once gave him shelter, fulfil a promise made on his deathbed and ensure his children grow up with something he never had: a place to belong.",
+          "A promise fulfilled. A legacy continued. A home built for the next generation.",
+        ],
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          {
+            src: "gidan-birji/site-plan",
+            alt: "Site plan of the walled 18 by 18 metre plot, numbered: 1 entrance, 2 parking, 3 mosque, 4 farm, 5 outdoor eating under a tree, 6 water tank, 7 main building",
+            caption: "Site plan · 1:200",
+          },
+          {
+            src: "gidan-birji/ground-floor-plan",
+            alt: "Ground floor plan, numbered: 1 verandah, 2 living room, 3 kitchen, 4 toilet and shower, 5 children’s room, 6 main bedroom",
+            caption: "Ground floor plan · 1:100",
+          },
+        ],
+      },
+      {
+        type: "text",
+        heading: "Sun, rain and air",
+        list: [
+          "Sun and heat — thick Birji walls soak up the day’s heat and give it back at night. Roof overhangs shade the walls, and the house is set on a north-west axis.",
+          "Heavy rain — a raised plinth and damp-proof course keep the earth walls dry at the base, and wide overhangs throw rain clear of the wall faces.",
+          "Cross-ventilation — windows on opposite walls pull air through every room, and high-level vent blocks let hot air out of the wet areas.",
+        ],
+      },
+      {
+        type: "gallery",
+        columns: 3,
+        images: [
+          { src: "gidan-birji/climate-diagram-sun", alt: "Section diagram of sun striking the roof while air moves through the rooms and hot air escapes at the ridge", caption: "Sun and heat" },
+          { src: "gidan-birji/climate-diagram-rain", alt: "Section diagram of heavy rain shed off the overhanging roof and away from the raised plinth", caption: "Heavy rain" },
+          { src: "gidan-birji/climate-diagram-air", alt: "Section diagram of cross-breezes passing through windows on opposite walls and hot air leaving through high vents", caption: "Cross-ventilation" },
+        ],
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          { src: "gidan-birji/side-elevation", alt: "Elevation of the long side of the house: three windows below a band of vent blocks, with the verandah at one end", caption: "Side elevation" },
+          { src: "gidan-birji/long-elevation", alt: "Elevation of the opposite long side, with a door, four windows and a band of vent blocks beneath the roof", caption: "Elevation" },
+          { src: "gidan-birji/section-a-a", alt: "Cut-away section showing the timber roof trusses, earth-block walls, two bedroom doors, a sink and a seating area", caption: "Section A–A" },
+          { src: "gidan-birji/section-living-room", alt: "Cut-away section through the living room, with timber rafters, vent blocks high in the wall, two windows, a television and timber seating", caption: "Section through the living room" },
+        ],
+      },
+      {
+        type: "text",
+        heading: "Inside",
+        body: [
+          "Birji walls, one concrete ring beam and an open roof on hardwood purlins. The parents’ wardrobe is built into the wall shared with the children’s room, which fits bunk beds and a trundle for a third child. The kitchen has a cast concrete worktop on block piers and a back door to the yard, and the WC and shower are in separate rooms so two people can use them at once.",
+        ],
+      },
+      {
+        type: "gallery",
+        columns: 3,
+        images: [
+          { src: "gidan-birji/living-room", alt: "Living room with exposed earth-block walls, timber armchairs and sofa around a low table, barred windows and a corrugated roof on timber purlins", caption: "Living room" },
+          { src: "gidan-birji/parents-room", alt: "Parents’ bedroom with a timber bed under a mosquito net, a built-in timber wardrobe and two barred windows", caption: "Parents’ room" },
+          { src: "gidan-birji/kitchen", alt: "Kitchen with a concrete worktop on earth-block piers, curtained shelves, a gas stove and an open back door to the yard", caption: "Kitchen" },
+        ],
+      },
+      {
+        type: "text",
+        heading: "Built one month at a time",
+        body: [
+          "The house is planned around ₦125,000 released every month. Each month buys a clear step: set-out and foundations first, then Birji walls up to the ring beam, the roof frame and sheets, doors and windows, pipes and wiring, the floor, finishes and fittings. By month 14 the house is roofed, by month 16 it can be locked, and in month 24 the family moves in.",
+        ],
+        list: [
+          "Substructure — ₦420,000",
+          "Walling and structural works — ₦660,000",
+          "Roofing works — ₦520,000",
+          "Doors and windows — ₦280,000",
+          "Flooring — ₦300,000",
+          "Plumbing and sanitary — ₦300,000",
+          "Electrical installation — ₦130,000",
+          "Wall finishing and painting — ₦160,000",
+          "Preliminaries, transport and sundries — ₦50,000",
+          "Contingency — ₦180,000",
+          "Total — ₦3,000,000, at Kano rates",
+        ],
+      },
+      {
+        type: "image",
+        size: "full",
+        image: {
+          src: "gidan-birji/build-sequence-diagram",
+          alt: "Bar chart of the 24-month build sequence, with spending rising by ₦125,000 each month to ₦3 million and milestones marked at foundation, ring beam, roofed, lockable and habitable",
+          caption: "24-month build sequence",
+        },
+      },
+      {
+        type: "image",
+        size: "wide",
+        image: {
+          src: "gidan-birji/exterior-view",
+          alt: "Corner view of the earth-block house with its vent-block band, overhanging metal roof and verandah where a woman sits",
+          caption: "Exterior view",
+        },
+      },
+      {
+        type: "text",
+        heading: "The award",
+        body: [
+          "Gidan Birji placed second, as first runner-up, in the 2026 FutureForms Africa × Dachspace Studios Student Design Competition. The award was presented by Hon. Idris Aregbe, Special Adviser to the Governor of Lagos State on Tourism, Arts and Culture.",
+        ],
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          { src: "gidan-birji/presenting", alt: "Presenting Gidan Birji on stage, with the competition board shown on a large screen behind", caption: "Presenting Gidan Birji" },
+          { src: "gidan-birji/award-presentation", alt: "Hon. Idris Aregbe, Abubakar Adeshina and Abdulraheem Bukola Durosinlorun holding the FutureForms Africa 2026 first runner-up award in front of a colourful painting of Lagos traffic", caption: "Receiving the award from Hon. Idris Aregbe. From left: Hon. Idris Aregbe, Abubakar Adeshina and Abdulraheem Bukola Durosinlorun" },
+        ],
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          { src: "gidan-birji/board-01", alt: "Competition board 1 of 2, The Home: the main visualisation, the 300-word statement, the site and ground floor plans and the climate diagrams", caption: "Competition board 01 — The home" },
+          { src: "gidan-birji/board-02", alt: "Competition board 2 of 2, Building It: elevations, sections, interior views, the 24-month build sequence, the cost plan and materials", caption: "Competition board 02 — Building it" },
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "ile-akekoo",
+    number: "02",
     title: "Ilé Akẹ́kọ̀ọ́",
     plainTitle: "Ile Akekoo",
     subtitle: "Sustainable student residence",
@@ -276,7 +457,7 @@ export const projects = [
 
   {
     slug: "earth-in-motion",
-    number: "02",
+    number: "03",
     title: "Earth in Motion",
     subtitle: "A circular innovation and experience centre",
     categories: ["cultural", "competition"],
@@ -476,7 +657,7 @@ export const projects = [
 
   {
     slug: "thirteen-670",
-    number: "03",
+    number: "04",
     title: "Thirteen / 670",
     subtitle: "Semi-detached terrace apartments",
     categories: ["housing", "practice"],
@@ -612,7 +793,7 @@ export const projects = [
 
   {
     slug: "digital-commons",
-    number: "04",
+    number: "05",
     title: "Digital Commons",
     subtitle: "Tech hub interior redesign",
     categories: ["interior", "practice"],
@@ -748,7 +929,7 @@ export const projects = [
 
   {
     slug: "makarantar-inuwa",
-    number: "05",
+    number: "06",
     title: "Makarantar Inuwa",
     subtitle: "The school of shade",
     categories: ["sketches"],
@@ -811,7 +992,7 @@ export const projects = [
 
   {
     slug: "ogba-pupa",
-    number: "06",
+    number: "07",
     title: "Ọgbà Pupa",
     plainTitle: "Ogba Pupa",
     subtitle: "The Red Garden",
@@ -872,7 +1053,7 @@ export const projects = [
 
   {
     slug: "learning-threshold",
-    number: "07",
+    number: "08",
     title: "The Learning Threshold",
     subtitle: "An African contemporary educational hub",
     categories: ["sketches"],
@@ -939,7 +1120,7 @@ export const projects = [
 
   {
     slug: "woven-opera-house",
-    number: "08",
+    number: "09",
     title: "The Woven Opera House",
     subtitle: "A 1,000-seat opera house woven like a basket",
     categories: ["sketches", "cultural"],
@@ -1055,7 +1236,7 @@ export const projects = [
 
   {
     slug: "ile-amo",
-    number: "09",
+    number: "10",
     title: "Ilé Amọ̀",
     plainTitle: "Ile Amo",
     subtitle: "The House of Clay",
@@ -1114,33 +1295,33 @@ export const projects = [
     ],
   },
 
-  sketch({ number: "10", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
+  sketch({ number: "11", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with a tall curved wall sweeping down to the ground beside a tree" }),
 
-  sketch({ number: "11", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
+  sketch({ number: "12", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with three tall arched windows beside a gridded block, drawn above hatched ground" }),
 
-  sketch({ number: "12", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
+  sketch({ number: "13", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
     alt: "Sketch of rounded window forms set into a sloping hillside" }),
 
-  sketch({ number: "13", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
+  sketch({ number: "14", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
     alt: "Pencil sketch of a circular radial plan divided into wedge-shaped rooms" }),
 
-  sketch({ number: "14", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
+  sketch({ number: "15", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
     alt: "Sketch of an S-shaped folded building form with textured surfaces" }),
 
-  sketch({ number: "15", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
+  sketch({ number: "16", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
     alt: "Sketch of a row of sail-like curved roof shells" }),
 
-  sketch({ number: "16", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "17", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tower of stacked, staggered floor plates" }),
 
-  sketch({ number: "17", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "18", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Small sketch of a tower with twisting, wave-like floor edges" }),
 
-  sketch({ number: "18", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "19", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tall ribbed, pod-shaped tower" }),
 
-  sketch({ number: "19", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
+  sketch({ number: "20", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
     alt: "Sketch of an angular corner building with annotations" }),
 ];

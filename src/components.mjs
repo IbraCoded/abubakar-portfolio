@@ -26,6 +26,7 @@ export function projectCard(p, { variant = "index", sizes = "(min-width: 900px) 
         <h3 class="card-title">${p.title}</h3>
         <p class="card-sub">${p.subtitle}</p>
       </div>
+      ${p.award ? html`<p class="card-award">${p.award}</p>` : ""}
       <p class="card-meta">${projectLine(p)}</p>
       ${variant === "feature" ? html`<p class="card-summary">${p.summary}</p>` : ""}
       <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
