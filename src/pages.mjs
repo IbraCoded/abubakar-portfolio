@@ -213,6 +213,7 @@ ${contactCta(site.contact.email)}
 /* ------------------------------------------------------------------ ABOUT */
 export function aboutPage(ctx) {
   const timeline = [
+    ...projects.filter((p) => p.award).map((p) => ({ dates: p.year, title: `${p.award} — ${p.title}`, org: p.awardDetail || "" })),
     ...cv.experience.map((e) => ({ dates: e.dates, title: e.role, org: e.org })),
     ...cv.education.slice(0, 1).map((e) => ({ dates: e.dates, title: e.title, org: e.org })),
   ];
@@ -312,6 +313,15 @@ export function cvPage() {
       (e) => html`<li class="cv-entry"><div class="cv-when"><span>${e.dates}</span></div><div class="cv-what"><h3>${e.title}<span class="cv-org">${e.org}</span></h3></div></li>`
     )}</ol>
   </section>
+
+  ${projects.some((p) => p.award) ? html`<section class="cv-section" aria-labelledby="cv-awards">
+    <h2 id="cv-awards" class="cv-heading">Awards</h2>
+    <ol class="cv-list">${projects
+      .filter((p) => p.award)
+      .map(
+        (p) => html`<li class="cv-entry"><div class="cv-when"><span>${p.year}</span></div><div class="cv-what"><h3>${p.award}<span class="cv-org">${p.awardDetail || ""}</span></h3><p class="cv-project"><a href="/work/${p.slug}/">${p.title}</a> — ${p.subtitle}${(p.meta.find(([k]) => k === "Team") || [])[1] ? ` · ${(p.meta.find(([k]) => k === "Team") || [])[1]}` : ""}</p></div></li>`
+      )}</ol>
+  </section>` : ""}
 
   <section class="cv-section" aria-labelledby="cv-projects">
     <h2 id="cv-projects" class="cv-heading">Selected projects</h2>

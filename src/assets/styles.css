@@ -483,7 +483,7 @@ main:focus {
 }
 .hero-media img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  max-height: 80vh;
   object-fit: cover;
   background: #e9e7e1;
 }
@@ -506,9 +506,7 @@ main:focus {
     align-items: end;
   }
   .hero-media img {
-    aspect-ratio: auto;
     max-height: calc(100vh - var(--header-h) - 120px);
-    min-height: 520px;
   }
 }
 @media (max-width: 520px) {
@@ -575,6 +573,26 @@ main:focus {
 }
 .card-sub {
   color: var(--ink-2);
+}
+.card-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+.card-award::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 .card-meta {
   font-size: var(--step--1);
@@ -1794,23 +1812,14 @@ main:focus {
   .values li:nth-child(3) { animation-delay: 0.8s; }
   .values li:nth-child(4) { animation-delay: 0.88s; }
 
-  /* home image settles, then drifts gently while scrolling */
+  /* home image settles into place, ending uncropped */
   @keyframes hero-settle {
-    from { scale: 1.18; }
-  }
-  @keyframes hero-drift {
-    to { translate: 0 4%; }
+    from { scale: 1.12; }
   }
   .hero-media img {
-    scale: 1.08;
     animation: hero-settle 1.8s var(--ease) backwards;
   }
   @supports (animation-timeline: scroll()) {
-    .hero-media img {
-      animation: hero-settle 1.8s var(--ease) backwards, hero-drift linear both;
-      animation-timeline: auto, scroll(root);
-      animation-range: normal, 0 100vh;
-    }
     /* reading progress on project pages */
     @keyframes progress {
       from { transform: scaleX(0); }
