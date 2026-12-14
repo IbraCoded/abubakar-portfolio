@@ -928,8 +928,78 @@ export const projects = [
   // Newest first.
 
   {
-    slug: "makarantar-inuwa",
+    slug: "ile-osa",
     number: "06",
+    title: "Ilé Ọ̀sà",
+    plainTitle: "Ile Osa",
+    subtitle: "House of the lagoon",
+    categories: ["sketches"],
+    featured: false,
+    year: "",
+    location: "",
+    summary:
+      "Three pavilions on braced hardwood stilts, linked by a meandering timber boardwalk across the lagoon and built to let the flood pass underneath.",
+    cover: {
+      src: "sketches/ile-osa-render",
+      alt: "Aerial visualisation of three thatched pavilions on stilts in a lagoon, linked by a timber boardwalk, with two round garden islands and canoes moored alongside",
+    },
+    hero: {
+      src: "sketches/ile-osa-render",
+      alt: "Aerial visualisation of Ilé Ọ̀sà: three square pavilions with raffia thatch roofs and white limewashed walls with red accents, raised on braced stilts over the lagoon, joined by a meandering timber boardwalk that opens onto two round garden islands with shade trees and curved benches, with canoes moored at the landing stages and mangroves and palms along the banks",
+    },
+    meta: [
+      ["Type", "Sketch and visualisation"],
+      ["Series", "Sketch Week 20"],
+      ["Medium", "Pen on paper; digital visualisation"],
+    ],
+    blocks: [
+      {
+        type: "split",
+        heading: "Built on water",
+        body: [
+          "In the creeks of the Delta and the waterfronts of the Lagos Lagoon, people have always built on water, not against it. Ijaw and Ilaje communities raised their homes on stilts and let the tide move freely underneath. When the flood came, it passed through.",
+          "Ilé Ọ̀sà builds on that inheritance.",
+          "It is three square pavilions linked by a timber boardwalk that meanders across the lagoon. The pavilions are scattered along it the way a person might wander across open ground. Each stands on braced hardwood stilts, and the space beneath them is meant to flood. The water rises, moves under the buildings and falls again without doing any damage.",
+        ],
+        image: {
+          src: "sketches/ile-osa-sketch",
+          alt: "Black pen plan sketch of three rotated square pavilions with hatched roofs, linked by a curving path past two round garden islands, inside a wavy outline of the water’s edge, on paper taped to a wooden table with glasses above and a pen below",
+          caption: "Original pen sketch",
+        },
+      },
+      {
+        type: "text",
+        heading: "Standing, not floating",
+        body: [
+          "The NLÉ Makoko Floating School was an important reference, both for its ambition and for its collapse. It showed how strongly architecture on water can speak, and also how quickly that architecture fails when it isn’t built to last. Ilé Ọ̀sà doesn’t float. It stands on fixed, braced stilts.",
+        ],
+      },
+      {
+        type: "text",
+        heading: "Places to rest, water to keep",
+        body: [
+          "Where the boardwalk meets two pavilions, it opens onto a small garden island with a shade tree, a curved bench and the water all around. These are places to stop and rest.",
+          "Rain is collected from the start, an idea that goes back to the impluvium. Split-bamboo gutters along the deep 1200 mm eaves feed cisterns beside each pavilion, so the roof that shelters you also stores water.",
+          "The materials come from the place itself: raffia palm for the thatch and the sliding doors, bamboo for the angled struts, and limewashed timber in white with red accents.",
+          "Ilé Amọ̀ was a house of earth. Ilé Ọ̀sà is a house of water. It’s the same hand at work, learning to read a different ground.",
+          "Built on water. Not against it.",
+        ],
+      },
+      {
+        type: "image",
+        size: "wide",
+        image: {
+          src: "sketches/ile-osa-board",
+          alt: "Presentation board titled Ilé Ọ̀sà, House of the lagoon, over the aerial visualisation, with a small white drawing of the plan sketch labelled Sketch Week 20",
+          caption: "Presentation board",
+        },
+      },
+    ],
+  },
+
+  {
+    slug: "makarantar-inuwa",
+    number: "07",
     title: "Makarantar Inuwa",
     subtitle: "The school of shade",
     categories: ["sketches"],
@@ -992,7 +1062,7 @@ export const projects = [
 
   {
     slug: "ogba-pupa",
-    number: "07",
+    number: "08",
     title: "Ọgbà Pupa",
     plainTitle: "Ogba Pupa",
     subtitle: "The Red Garden",
@@ -1053,7 +1123,7 @@ export const projects = [
 
   {
     slug: "learning-threshold",
-    number: "08",
+    number: "09",
     title: "The Learning Threshold",
     subtitle: "An African contemporary educational hub",
     categories: ["sketches"],
@@ -1120,7 +1190,7 @@ export const projects = [
 
   {
     slug: "woven-opera-house",
-    number: "09",
+    number: "10",
     title: "The Woven Opera House",
     subtitle: "A 1,000-seat opera house woven like a basket",
     categories: ["sketches", "cultural"],
@@ -1236,7 +1306,7 @@ export const projects = [
 
   {
     slug: "ile-amo",
-    number: "10",
+    number: "11",
     title: "Ilé Amọ̀",
     plainTitle: "Ile Amo",
     subtitle: "The House of Clay",
@@ -1295,33 +1365,33 @@ export const projects = [
     ],
   },
 
-  sketch({ number: "11", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
+  sketch({ number: "12", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with a tall curved wall sweeping down to the ground beside a tree" }),
 
-  sketch({ number: "12", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
+  sketch({ number: "13", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with three tall arched windows beside a gridded block, drawn above hatched ground" }),
 
-  sketch({ number: "13", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
+  sketch({ number: "14", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
     alt: "Sketch of rounded window forms set into a sloping hillside" }),
 
-  sketch({ number: "14", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
+  sketch({ number: "15", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
     alt: "Pencil sketch of a circular radial plan divided into wedge-shaped rooms" }),
 
-  sketch({ number: "15", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
+  sketch({ number: "16", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
     alt: "Sketch of an S-shaped folded building form with textured surfaces" }),
 
-  sketch({ number: "16", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
+  sketch({ number: "17", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
     alt: "Sketch of a row of sail-like curved roof shells" }),
 
-  sketch({ number: "17", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "18", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tower of stacked, staggered floor plates" }),
 
-  sketch({ number: "18", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "19", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Small sketch of a tower with twisting, wave-like floor edges" }),
 
-  sketch({ number: "19", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "20", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tall ribbed, pod-shaped tower" }),
 
-  sketch({ number: "20", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
+  sketch({ number: "21", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
     alt: "Sketch of an angular corner building with annotations" }),
 ];
