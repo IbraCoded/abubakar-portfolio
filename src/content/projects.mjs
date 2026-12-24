@@ -1126,8 +1126,77 @@ export const projects = [
   // Newest first.
 
   {
-    slug: "ile-osa",
+    slug: "ufok-ibok",
     number: "07",
+    title: "Ufọk Ibọk",
+    plainTitle: "Ufok Ibok",
+    subtitle: "House of Medicine",
+    categories: ["sketches"],
+    featured: false,
+    year: "",
+    location: "Akwa Ibom, Nigeria",
+    summary:
+      "A hospital for semi-urban Akwa Ibom, made to represent the Ibibio people — capsule-shaped windows, a palette taken from the purple-spotted pit viper, and a building that steps down to suit its town.",
+    cover: {
+      src: "sketches/ufok-ibok-render",
+      position: "50% 70%", // frame the card on the building rather than the sky
+      alt: "Visualisation of a white-painted brick hospital that steps down from four storeys to two, with tall capsule-shaped windows in purple frames, set in grass beside a red earth path",
+    },
+    hero: {
+      src: "sketches/ufok-ibok-render",
+      alt: "Visualisation of Ufọk Ibọk hospital: white-painted brick blocks stepping down from four storeys to two, with columns of capsule-shaped windows in deep purple sun-shading frames, green panels between the blocks, a dark grey plinth carved with nsibidi symbols, and a canopy over the entrance where a nurse and a mother and child walk up a red earth path, with a yellow tricycle parked by the door",
+    },
+    meta: [
+      ["Type", "Sketch and visualisation"],
+      ["Series", "Sketch Week 21"],
+      ["Programme", "Hospital"],
+      ["Location", "Semi-urban Akwa Ibom, Nigeria"],
+    ],
+    blocks: [
+      {
+        type: "text",
+        heading: "Overview",
+        body: [
+          "This week I sketched a hospital for semi-urban Akwa Ibom, made to represent the Ibibio people.",
+        ],
+      },
+      {
+        type: "text",
+        heading: "Form from function",
+        body: [
+          "The windows take the shape of drug capsules, set in vertical columns on white-painted brick walls. Each capsule sits behind a deep concrete sun-shading profile. In a hot, humid climate, that profile cuts glare and heat gain on the wards while giving the facade its identity.",
+        ],
+      },
+      {
+        type: "text",
+        heading: "Colour with meaning",
+        body: [
+          "The palette comes from the purple-spotted pit viper. Viper green is the primary colour and dark grey the secondary. Purple is the accent, kept only for the parapet coping, the mullions and the sun-shading profiles. I chose a snake because across many cultures, from the Rod of Asclepius to the present day, the serpent stands for healing.",
+        ],
+      },
+      {
+        type: "text",
+        heading: "Rooted in place",
+        body: [
+          "The building steps down from four storeys to two so it doesn’t overpower its semi-urban surroundings. At the base, nsibidi symbols (the ideographic script of the Ekpe society) are carved into the plinth. The entrance canopy is lined with raffia weaving in the Ikot Ekpene tradition, a craft the region is known for.",
+          "A hospital should feel like it belongs to the people it heals, not like a foreign object dropped into their town.",
+          "Inspired by nature. Rooted in function.",
+        ],
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          { src: "sketches/ufok-ibok-board", alt: "Presentation board titled Ufọk Ibọk, House of Medicine, over the visualisation, with a small white line drawing of the sketch labelled Sketch Week 21", caption: "Presentation board" },
+          { src: "sketches/ufok-ibok-statement", alt: "Statement board for Ufọk Ibọk with the design description over a blurred view of the hospital", caption: "Statement board" },
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "ile-osa",
+    number: "08",
     title: "Ilé Ọ̀sà",
     plainTitle: "Ile Osa",
     subtitle: "House of the lagoon",
@@ -1197,7 +1266,7 @@ export const projects = [
 
   {
     slug: "makarantar-inuwa",
-    number: "08",
+    number: "09",
     title: "Makarantar Inuwa",
     subtitle: "The school of shade",
     categories: ["sketches"],
@@ -1260,7 +1329,7 @@ export const projects = [
 
   {
     slug: "ogba-pupa",
-    number: "09",
+    number: "10",
     title: "Ọgbà Pupa",
     plainTitle: "Ogba Pupa",
     subtitle: "The Red Garden",
@@ -1321,7 +1390,7 @@ export const projects = [
 
   {
     slug: "learning-threshold",
-    number: "10",
+    number: "11",
     title: "The Learning Threshold",
     subtitle: "An African contemporary educational hub",
     categories: ["sketches"],
@@ -1388,7 +1457,7 @@ export const projects = [
 
   {
     slug: "woven-opera-house",
-    number: "11",
+    number: "12",
     title: "The Woven Opera House",
     subtitle: "A 1,000-seat opera house woven like a basket",
     categories: ["sketches", "cultural"],
@@ -1504,7 +1573,7 @@ export const projects = [
 
   {
     slug: "ile-amo",
-    number: "12",
+    number: "13",
     title: "Ilé Amọ̀",
     plainTitle: "Ile Amo",
     subtitle: "The House of Clay",
@@ -1563,33 +1632,33 @@ export const projects = [
     ],
   },
 
-  sketch({ number: "13", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
+  sketch({ number: "14", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with a tall curved wall sweeping down to the ground beside a tree" }),
 
-  sketch({ number: "14", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
+  sketch({ number: "15", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with three tall arched windows beside a gridded block, drawn above hatched ground" }),
 
-  sketch({ number: "15", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
+  sketch({ number: "16", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
     alt: "Sketch of rounded window forms set into a sloping hillside" }),
 
-  sketch({ number: "16", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
+  sketch({ number: "17", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
     alt: "Pencil sketch of a circular radial plan divided into wedge-shaped rooms" }),
 
-  sketch({ number: "17", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
+  sketch({ number: "18", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
     alt: "Sketch of an S-shaped folded building form with textured surfaces" }),
 
-  sketch({ number: "18", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
+  sketch({ number: "19", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
     alt: "Sketch of a row of sail-like curved roof shells" }),
 
-  sketch({ number: "19", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "20", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tower of stacked, staggered floor plates" }),
 
-  sketch({ number: "20", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "21", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Small sketch of a tower with twisting, wave-like floor edges" }),
 
-  sketch({ number: "21", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "22", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tall ribbed, pod-shaped tower" }),
 
-  sketch({ number: "22", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
+  sketch({ number: "23", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
     alt: "Sketch of an angular corner building with annotations" }),
 ];
