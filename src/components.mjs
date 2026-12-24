@@ -1,6 +1,6 @@
 /** Reusable page components. */
 import { html, raw } from "./lib/html.mjs";
-import { img } from "./lib/images.mjs";
+import { img, resolveImage } from "./lib/images.mjs";
 import { categories } from "./content/projects.mjs";
 
 export const categoryLabels = (p) => p.categories.map((c) => categories[c] ?? c);
@@ -54,8 +54,19 @@ export function contactCta(email) {
 </section>`;
 }
 
+/**
+ * A silent, looping film. `video` is "<folder>/<name>" -> public/videos/<folder>/<name>.mp4;
+ * `poster` is an image reference shown until it plays (and instead of it for reduced motion).
+ */
+export function videoFrame(v, { eager = false } = {}) {
+  const poster = resolveImage(v.poster);
+  return html`<div class="video-frame" data-video>
+  <video src="/videos/${v.video}.mp4"${poster ? html` poster="${poster.src}" width="${poster.width}" height="${poster.height}"` : ""} muted loop playsinline preload="${eager ? "auto" : "none"}" aria-label="${v.alt}"></video>
+</div>`;
+}
+
 const figure = (image, sizes) =>
-  html`<figure class="figure">${img(image.src, image.alt, { sizes, zoom: true })}${
+  html`<figure class="figure">${image.video ? videoFrame(image) : img(image.src, image.alt, { sizes, zoom: true })}${
     image.caption ? html`<figcaption>${image.caption}</figcaption>` : ""
   }</figure>`;
 
@@ -70,6 +81,9 @@ export function block(b) {
   <h2 class="block-heading">${b.heading}</h2>
   <div class="prose">${paragraphs(b.body)}${bullets(b.list)}</div>
 </section>`;
+
+    case "video":
+      return html`<div class="block block-image block-image-${b.size || "wide"}">${figure(b.video, "")}</div>`;
 
     case "image": {
       const sizes = { full: "100vw", wide: "(min-width: 1200px) 1100px, 100vw", medium: "(min-width: 900px) 760px, 100vw", narrow: "(min-width: 700px) 560px, 100vw" }[b.size || "wide"];

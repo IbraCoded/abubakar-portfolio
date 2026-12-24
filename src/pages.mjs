@@ -4,7 +4,7 @@ import { img, resolveImage } from "./lib/images.mjs";
 import { site } from "./content/site.mjs";
 import { projects, categories } from "./content/projects.mjs";
 import { about, capabilities, cv } from "./content/profile.mjs";
-import { projectCard, pageIntro, contactCta, block, projectLine, categoryLabels } from "./components.mjs";
+import { projectCard, pageIntro, contactCta, block, projectLine, categoryLabels, videoFrame } from "./components.mjs";
 import { socialLinks } from "./layout.mjs";
 
 const SOFTWARE = ["AutoCAD", "Revit", "3ds Max", "SketchUp", "Blender", "D5 Render", "Photoshop", "InDesign", "Illustrator"];
@@ -27,12 +27,21 @@ function personLd(ctx) {
 }
 
 /* ------------------------------------------------------------------ HOME */
+/** Every film on a project page, in page order: the header film, then films in blocks and galleries. */
+const projectFilms = (p) => [
+  p.hero,
+  ...p.blocks.flatMap((b) => (b.type === "video" ? [b.video] : b.type === "gallery" ? b.images : b.image ? [b.image] : [])),
+].filter((f) => f && f.video);
+
 export function homePage(ctx) {
   const featured = projects.filter((p) => p.featured).slice(0, 4);
-  const heroProject = featured[0];
-  const hero = heroProject.hero;
-  const heroImg = resolveImage(hero.src);
-  const heroSizes = "(min-width: 900px) 46vw, 100vw";
+  // The home reel plays the films of the newest project that has any (projects are listed newest first).
+  const reelProject = projects.find((p) => projectFilms(p).length);
+  const films = reelProject ? projectFilms(reelProject) : [];
+  const heroProject = reelProject || featured[0];
+  const still = films.length ? { src: films[0].poster, alt: films[0].alt } : heroProject.hero;
+  const heroImg = resolveImage(still.src);
+  const heroSizes = "100vw";
 
   const cardImages = {
     // Home cards alternate wide and tall images to give the grid rhythm.
@@ -43,21 +52,26 @@ export function homePage(ctx) {
   };
 
   const body = html`
-<section class="hero wrap" aria-labelledby="hero-title">
-  <div class="hero-text">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-media"${films.length > 1 ? raw(" data-reel") : ""}>
+    ${img(still.src, still.alt, { sizes: heroSizes, eager: true, cls: "hero-still" })}
+    ${films.map((f, i) => html`<video class="hero-film" src="/videos/${f.video}.mp4" muted playsinline${films.length === 1 ? raw(" loop") : ""} preload="${i === 0 ? "auto" : "none"}" aria-hidden="true" tabindex="-1"></video>`)}
+  </div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-text wrap">
     <p class="eyebrow">${site.role} · ${site.location}</p>
     <h1 id="hero-title" class="hero-name">${site.name.split(" ").map((w) => html`<span>${w}</span> `)}</h1>
     <p class="hero-intro">${site.intro}</p>
     <div class="hero-actions">
-      <a class="button" href="/work/">View selected work <span aria-hidden="true">→</span></a>
+      <a class="button button-light" href="/work/">View selected work <span aria-hidden="true">→</span></a>
       <a class="link-arrow" href="/about/">About me</a>
     </div>
-    <ul class="values" aria-label="Design values">${site.values.map((v, i) => html`<li><span aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>${v}</li>`)}</ul>
+    <p class="hero-credit"><a href="/work/${heroProject.slug}/">${heroProject.title}</a> — ${heroProject.subtitle.toLowerCase()}${heroProject.location ? `, ${heroProject.location.split(",")[0]}` : ""}${heroProject.year ? `, ${heroProject.year}` : ""}</p>
   </div>
-  <figure class="hero-media">
-    <a href="/work/${heroProject.slug}/" class="hero-media-link">${img(hero.src, hero.alt, { sizes: heroSizes, eager: true })}</a>
-    <figcaption><a href="/work/${heroProject.slug}/">${heroProject.title}</a> — ${heroProject.subtitle.toLowerCase()}, ${heroProject.location.split(",")[0]}, ${heroProject.year}</figcaption>
-  </figure>
+</section>
+
+<section class="wrap values-band" aria-label="Design values">
+  <ul class="values">${site.values.map((v, i) => html`<li><span aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>${v}</li>`)}</ul>
 </section>
 
 <section class="section wrap" aria-labelledby="work-title">
@@ -107,7 +121,7 @@ ${contactCta(site.contact.email)}
     path: "/",
     title: "",
     description: site.description,
-    active: "",
+    active: "home",
     bodyClass: "page-home",
     preload: heroImg ? { src: heroImg.src, srcset: heroImg.srcset, sizes: heroSizes } : null,
     jsonLd: [
@@ -173,7 +187,7 @@ export function projectPage(p, i, ctx) {
     </dl>
   </header>
   <figure class="project-hero">
-    ${img(p.hero.src, p.hero.alt, { sizes: "100vw", eager: true, zoom: true })}
+    ${p.hero.video ? videoFrame(p.hero, { eager: true }) : img(p.hero.src, p.hero.alt, { sizes: "100vw", eager: true, zoom: true })}
   </figure>
   <div class="project-body">
     ${p.blocks.map(block)}

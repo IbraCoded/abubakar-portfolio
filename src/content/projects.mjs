@@ -56,8 +56,206 @@ function sketch({ number, slug, title, subtitle, medium, alt, image = slug, year
 
 export const projects = [
   {
-    slug: "gidan-birji",
+    slug: "makarantar-ji",
     number: "01",
+    title: "Makarantar Ji",
+    subtitle: "A school for blind and sighted students",
+    categories: ["cultural", "competition"],
+    featured: true,
+    award: "Second runner-up",
+    awardDetail: "AMIGO Design Competition 2026 — Designing for Dignity, Independence & Inclusion",
+    year: "2026",
+    location: "Kaduna, Nigeria",
+    summary:
+      "An inclusive secondary school you can hear, touch and smell, for blind and sighted students together — second runner-up in the AMIGO Design Competition 2026.",
+    cover: {
+      src: "makarantar-ji/central-spine",
+      alt: "Visualisation of the school’s central spine: a curving corridor under a long skylight, with a tactile guide path, a textured handrail on a curved earth wall and students walking together",
+    },
+    hero: {
+      src: "makarantar-ji/entrance",
+      video: "makarantar-ji/entrance-film",
+      poster: "makarantar-ji/entrance-film-poster",
+      alt: "Visualisation of the school entrance: a paved forecourt with a yellow tactile path leading to glazed doors between curved terracotta walls, a water feature by the door, and a student with a white cane walking with a friend",
+    },
+    meta: [
+      ["Type", "Inclusive secondary school"],
+      ["Award", "Second runner-up"],
+      ["Context", "AMIGO Design Competition 2026 — Designing for Dignity, Independence & Inclusion"],
+      ["Location", "Kaduna, Nigeria"],
+      ["Year", "2026"],
+      ["Role", "Designer and visualiser"],
+      ["Site", "1.58 hectares"],
+      ["Students", "550 — 11 classes of 50, JSS1 to SS3"],
+    ],
+    blocks: [
+      {
+        type: "text",
+        heading: "Overview",
+        body: [
+          "Makarantar Ji is an inclusive secondary school you can hear, touch and smell, designed for blind and sighted students together. It was my entry to the AMIGO Design Competition 2026, themed Designing for Dignity, Independence & Inclusion, where it placed third as second runner-up.",
+          "The brief asked how architecture could create a secondary school where students with and without disabilities learn, move, participate and socialise independently, safely and with dignity. The challenge was not to design a school for disability, but one that enables every student to learn, participate and belong.",
+        ],
+      },
+      {
+        type: "text",
+        heading: "Designing for Amina",
+        body: [
+          "The school was designed around one student. Amina is 15 and in SS1. She has been blind since she was seven, and she uses a long cane, braille and a screen reader. She wants to move around the school on her own and be one of the girls.",
+        ],
+        list: ["Independence", "Dignity", "Safety", "Learning", "Belonging"],
+      },
+      {
+        type: "split",
+        heading: "Hear, walk, touch, feel, smell",
+        body: [
+          "Find the spine by sound, follow it by touch, know where you are by scent.",
+          "A single route, the spine, links everything. The academic wing holds eleven classrooms, the labs, ICT, library, art room and staff rooms. Around it are the social spaces — the hall, dining, lounge, sport and eleven courtyards — and the support spaces: sick bay, toilets and stores.",
+        ],
+        image: {
+          src: "makarantar-ji/programme-diagram",
+          alt: "Programme diagram of the S-shaped school, with the academic and social blocks in grey and the central spine highlighted in yellow running through them",
+          caption: "Programme and the spine",
+        },
+      },
+      {
+        type: "image",
+        size: "full",
+        image: {
+          src: "makarantar-ji/site-analysis",
+          alt: "Site analysis plan of the S-shaped school on its plot, with the sun path from east to west, the south-west monsoon breeze, the north-east harmattan, traffic noise from the major roads, vehicle and pedestrian entries, parking, the playground and the farm",
+          caption: "Site analysis",
+        },
+      },
+      {
+        type: "text",
+        heading: "Reading the site",
+        body: [
+          "The 1.58-hectare site in Kaduna falls gently by 3 metres and has two busy road frontages. From November to February the harmattan blows in dry and dusty from the north-east. Each condition shaped a decision.",
+        ],
+        list: [
+          "Noisy roads — parking and trees act as a buffer",
+          "Strong sun — every class has its own shaded courtyard",
+          "South-west breeze — the wings are cross-ventilated",
+          "Harmattan — staff and service spaces shield the north-east",
+          "Busy junction — drop-off happens inside the site",
+          "A 3-metre fall — the whole ground floor is step-free",
+        ],
+      },
+      {
+        type: "text",
+        heading: "How blindness feels, and how the building answers",
+        list: [
+          "“I want to get there on my own.” — one continuous spine",
+          "“Where am I now?” — a texture and a scent for every zone",
+          "“Don’t make me different.” — no separate routes",
+          "“Noise makes me lost.” — acoustic finishes",
+          "“I’m scared of surprises.” — a repeating rhythm",
+          "“I want to play sports.” — blind football",
+          "“I want to be with my friends.” — shared social spaces",
+        ],
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          { video: "makarantar-ji/handrail-film", poster: "makarantar-ji/handrail-film-poster", alt: "Film of a student’s hand running along the spine’s timber handrail, feeling the ribbed texture change to raised dots beside a braille sign on a curved earth wall", caption: "Central spine guide" },
+          { src: "makarantar-ji/central-spine", alt: "The central spine: a curving corridor under a long skylight, with a tactile guide path, a sound beacon, a textured handrail on a curved earth wall and a courtyard opening off one side", caption: "The spine: main corridor" },
+        ],
+      },
+      {
+        type: "text",
+        heading: "Touch, scent and sound",
+        body: [
+          "Six textures run along the spine’s handrail, one for each zone: A, entrance and admin; B, assembly and dining; C, classrooms; D, labs; E, lounge; F, library. Each of the eleven courtyards is planted with its own scent — jasmine, tuberose, lemongrass, scent leaf, mint, lemon, gardenia, ylang-ylang, curry leaf, orange and lime. Water and sound beacons mark every decision point.",
+        ],
+      },
+      {
+        type: "image",
+        size: "wide",
+        image: {
+          src: "makarantar-ji/tactile-textures-diagram",
+          alt: "Six texture swatches for the spine, from fine vertical lines for the entrance and admin to bold diagonals for the library",
+          caption: "Six textures along the spine",
+        },
+      },
+      {
+        type: "split",
+        heading: "Materials",
+        body: [
+          "Terrazzo, tactile paving, timber and cork, laterite earth, aluminium roofing, low-E glass, sage jali blocks and acoustic panels. The building is layered from the entrance and the ground-floor spine, through the jali-block screens, up to a lower brick roof ceiling and an upper roof shell.",
+        ],
+        image: {
+          src: "makarantar-ji/exploded-axonometric",
+          alt: "Exploded axonometric of the S-shaped building, separating the entrance and ground-floor spine, the jali-block courtyard screens, the lower brick roof ceiling and the upper roof shell",
+          caption: "Exploded axonometric",
+        },
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          { video: "makarantar-ji/classroom-film", poster: "makarantar-ji/classroom-film-poster", alt: "Film moving from a classroom through open folding doors into a round courtyard enclosed by sage jali blocks, with a citrus tree, a circular bench and students talking", caption: "Classroom and courtyard" },
+          { video: "makarantar-ji/blind-football-film", poster: "makarantar-ji/blind-football-film-poster", alt: "Film of students playing five-a-side blind football on a walled pitch beside the school, with friends watching from a bench", caption: "Five-a-side blind football" },
+        ],
+      },
+      {
+        type: "image",
+        size: "full",
+        image: {
+          src: "makarantar-ji/ground-floor-plan",
+          alt: "Ground floor plan of the S-shaped school with numbered spaces along a continuous textured spine, classrooms opening onto round courtyards, the assembly hall and staff rooms at the north end, and the dining hall, labs, art lab and library at the south",
+          caption: "Ground floor plan",
+        },
+      },
+      {
+        type: "key",
+        heading: "Ground floor plan",
+        items: ["Entrance", "Staff rooms", "Male toilet", "Female toilet", "Assembly hall", "Reception", "Sick bay", "Classrooms", "Student lounge", "Dining hall", "Laboratories", "Art lab", "Library", "Store"],
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          { src: "makarantar-ji/accessibility-overlay-plan", alt: "Accessibility overlay plan, with the accessible route highlighted along the spine, the tactile path from the entrance and sound beacons at junctions", caption: "Accessibility overlay" },
+          { src: "makarantar-ji/section", alt: "Section through two classrooms and the spine, showing the raised roof over the skylit corridor, air moving through jali screens and out at the ridge, and courtyards on either side", caption: "Section" },
+        ],
+      },
+      {
+        type: "image",
+        size: "wide",
+        image: {
+          src: "makarantar-ji/front-elevation",
+          alt: "Front elevation of the long, low brick school with its glazed entrance, curved planter walls and a light roof shell above",
+          caption: "Front elevation",
+        },
+      },
+      {
+        type: "video",
+        size: "wide",
+        video: {
+          video: "makarantar-ji/closing-film",
+          poster: "makarantar-ji/closing-film-poster",
+          alt: "Closing film: a slow view over the school and its blind football pitch, ending on the title Makarantar Ji, the school of hearing and sensing",
+          caption: "Makarantar Ji — the school of hearing and sensing",
+        },
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          { src: "makarantar-ji/board-01", alt: "Competition board 1 of 4, Introduction and brief: the entrance visualisation, the concept, the user Amina, aims and programme", caption: "Board 01 — Introduction and brief" },
+          { src: "makarantar-ji/board-02", alt: "Competition board 2 of 4, Context and analysis: the site analysis plan, location map of Kaduna and site conditions", caption: "Board 02 — Context and analysis" },
+          { src: "makarantar-ji/board-03", alt: "Competition board 3 of 4, Psychological and material study: the spine guide, textures, scents, materials and exploded axonometric", caption: "Board 03 — Psychological and material study" },
+          { src: "makarantar-ji/board-04", alt: "Competition board 4 of 4, Presentation drawings: ground floor plan, the spine, accessibility overlay, section and front elevation", caption: "Board 04 — Presentation drawings" },
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "gidan-birji",
+    number: "02",
     title: "Gidan Birji",
     subtitle: "An earth-block home built one month at a time",
     categories: ["housing", "competition"],
@@ -235,7 +433,7 @@ export const projects = [
 
   {
     slug: "ile-akekoo",
-    number: "02",
+    number: "03",
     title: "Ilé Akẹ́kọ̀ọ́",
     plainTitle: "Ile Akekoo",
     subtitle: "Sustainable student residence",
@@ -457,7 +655,7 @@ export const projects = [
 
   {
     slug: "earth-in-motion",
-    number: "03",
+    number: "04",
     title: "Earth in Motion",
     subtitle: "A circular innovation and experience centre",
     categories: ["cultural", "competition"],
@@ -657,7 +855,7 @@ export const projects = [
 
   {
     slug: "thirteen-670",
-    number: "04",
+    number: "05",
     title: "Thirteen / 670",
     subtitle: "Semi-detached terrace apartments",
     categories: ["housing", "practice"],
@@ -793,7 +991,7 @@ export const projects = [
 
   {
     slug: "digital-commons",
-    number: "05",
+    number: "06",
     title: "Digital Commons",
     subtitle: "Tech hub interior redesign",
     categories: ["interior", "practice"],
@@ -929,7 +1127,7 @@ export const projects = [
 
   {
     slug: "ile-osa",
-    number: "06",
+    number: "07",
     title: "Ilé Ọ̀sà",
     plainTitle: "Ile Osa",
     subtitle: "House of the lagoon",
@@ -999,7 +1197,7 @@ export const projects = [
 
   {
     slug: "makarantar-inuwa",
-    number: "07",
+    number: "08",
     title: "Makarantar Inuwa",
     subtitle: "The school of shade",
     categories: ["sketches"],
@@ -1062,7 +1260,7 @@ export const projects = [
 
   {
     slug: "ogba-pupa",
-    number: "08",
+    number: "09",
     title: "Ọgbà Pupa",
     plainTitle: "Ogba Pupa",
     subtitle: "The Red Garden",
@@ -1123,7 +1321,7 @@ export const projects = [
 
   {
     slug: "learning-threshold",
-    number: "09",
+    number: "10",
     title: "The Learning Threshold",
     subtitle: "An African contemporary educational hub",
     categories: ["sketches"],
@@ -1190,7 +1388,7 @@ export const projects = [
 
   {
     slug: "woven-opera-house",
-    number: "10",
+    number: "11",
     title: "The Woven Opera House",
     subtitle: "A 1,000-seat opera house woven like a basket",
     categories: ["sketches", "cultural"],
@@ -1306,7 +1504,7 @@ export const projects = [
 
   {
     slug: "ile-amo",
-    number: "11",
+    number: "12",
     title: "Ilé Amọ̀",
     plainTitle: "Ile Amo",
     subtitle: "The House of Clay",
@@ -1365,33 +1563,33 @@ export const projects = [
     ],
   },
 
-  sketch({ number: "12", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
+  sketch({ number: "13", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with a tall curved wall sweeping down to the ground beside a tree" }),
 
-  sketch({ number: "13", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
+  sketch({ number: "14", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with three tall arched windows beside a gridded block, drawn above hatched ground" }),
 
-  sketch({ number: "14", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
+  sketch({ number: "15", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
     alt: "Sketch of rounded window forms set into a sloping hillside" }),
 
-  sketch({ number: "15", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
+  sketch({ number: "16", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
     alt: "Pencil sketch of a circular radial plan divided into wedge-shaped rooms" }),
 
-  sketch({ number: "16", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
+  sketch({ number: "17", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
     alt: "Sketch of an S-shaped folded building form with textured surfaces" }),
 
-  sketch({ number: "17", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
+  sketch({ number: "18", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
     alt: "Sketch of a row of sail-like curved roof shells" }),
 
-  sketch({ number: "18", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "19", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tower of stacked, staggered floor plates" }),
 
-  sketch({ number: "19", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "20", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Small sketch of a tower with twisting, wave-like floor edges" }),
 
-  sketch({ number: "20", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "21", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tall ribbed, pod-shaped tower" }),
 
-  sketch({ number: "21", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
+  sketch({ number: "22", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
     alt: "Sketch of an angular corner building with annotations" }),
 ];

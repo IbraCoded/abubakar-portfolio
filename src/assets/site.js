@@ -99,6 +99,128 @@
     });
   }
 
+  /* Make a film surface pause/play on click, Enter or Space. getPaused() reports the state. */
+  const clickToToggle = (el, getPaused, toggle) => {
+    el.setAttribute("role", "button");
+    el.tabIndex = 0;
+    const label = () => el.setAttribute("aria-label", `${getPaused() ? "Play" : "Pause"} film — ${el.dataset.label || ""}`.replace(/ — $/, ""));
+    el.addEventListener("click", () => {
+      toggle();
+      label();
+    });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggle();
+        label();
+      }
+    });
+    label();
+    return label;
+  };
+
+  /* ---------- home reel: the newest project's films, cross-faded one after another ---------- */
+  const hero = $(".hero");
+  const reelFilms = hero ? $$(".hero-film", hero) : [];
+  if (reelFilms.length) {
+    const FADE = 1.2; // seconds, matches the CSS transition
+    const saveData = navigator.connection && navigator.connection.saveData;
+    let current = 0;
+    let paused = reduceMotion || saveData;
+    let visible = true;
+    let switching = false;
+    const show = (i) => {
+      const film = reelFilms[i];
+      film.preload = "auto";
+      film.currentTime = 0;
+      const p = film.play();
+      if (p) p.catch(() => {});
+      film.classList.add("is-on");
+      const next = reelFilms[(i + 1) % reelFilms.length];
+      if (next !== film) next.preload = "auto";
+    };
+    const advance = () => {
+      if (switching || paused || reelFilms.length < 2) return;
+      switching = true;
+      const old = reelFilms[current];
+      current = (current + 1) % reelFilms.length;
+      old.classList.remove("is-on");
+      old.classList.add("is-prev");
+      show(current);
+      setTimeout(() => {
+        old.classList.remove("is-prev");
+        old.pause();
+        switching = false;
+      }, FADE * 1000);
+    };
+    reelFilms.forEach((film, i) => {
+      film.addEventListener("timeupdate", () => {
+        if (i === current && film.duration && film.currentTime >= film.duration - FADE) advance();
+      });
+      film.addEventListener("ended", () => i === current && advance());
+    });
+    const run = () => {
+      if (paused || !visible) return;
+      const film = reelFilms[current];
+      if (film.classList.contains("is-on")) {
+        const p = film.play();
+        if (p) p.catch(() => {});
+      } else show(current);
+    };
+    const media = $(".hero-media", hero);
+    clickToToggle(media, () => paused, () => {
+      paused = !paused;
+      if (paused) reelFilms.forEach((f) => f.pause());
+      else run();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) run();
+        else reelFilms.forEach((f) => f.pause());
+      }).observe(hero);
+    }
+    run();
+  }
+
+  /* ---------- films: play while on screen, never automatically for reduced motion ---------- */
+  $$("[data-video]").forEach((frame) => {
+    const video = $("video", frame);
+    let userPaused = reduceMotion;
+    let onScreen = false;
+    const tryPlay = () => {
+      if (userPaused || !onScreen) return;
+      if (video.preload === "none") video.preload = "auto";
+      video.play().catch(() => {});
+    };
+    frame.dataset.label = video.getAttribute("aria-label") || "";
+    const label = clickToToggle(frame, () => video.paused, () => {
+      if (video.paused) {
+        userPaused = false;
+        onScreen = true;
+        tryPlay();
+      } else {
+        userPaused = true;
+        video.pause();
+      }
+    });
+    video.addEventListener("play", label);
+    video.addEventListener("pause", label);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        ([entry]) => {
+          onScreen = entry.isIntersecting;
+          if (onScreen) tryPlay();
+          else video.pause();
+        },
+        { threshold: 0.05 }
+      ).observe(frame);
+    } else {
+      onScreen = true;
+      tryPlay();
+    }
+  });
+
   /* ---------- work filters ---------- */
   const filterBar = $("[data-filters]");
   const grid = $("[data-filter-grid]");
