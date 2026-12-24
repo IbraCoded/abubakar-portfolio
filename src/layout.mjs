@@ -3,6 +3,7 @@ import { html, raw } from "./lib/html.mjs";
 import { site } from "./content/site.mjs";
 
 const NAV = [
+  { href: "/", label: "Home", key: "home" },
   { href: "/work/", label: "Work", key: "work" },
   { href: "/about/", label: "About", key: "about" },
   { href: "/cv/", label: "CV", key: "cv" },
@@ -116,7 +117,6 @@ ${o.body}
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <ul>
-        <li><a href="/">Home</a></li>
         ${NAV.map((n) => html`<li><a href="${n.href}">${n.label}</a></li>`)}
       </ul>
     </nav>

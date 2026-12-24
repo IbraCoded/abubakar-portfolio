@@ -430,16 +430,115 @@ main:focus {
   }
 }
 
-/* ---------- home: hero ---------- */
+/* ---------- home: hero ----------
+   The image (or film reel) fills the screen below the header; the text sits over it,
+   bottom left, in white on a soft dark gradient so it stays readable on any frame. */
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
-  padding-top: clamp(32px, 6vw, 72px);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 520px;
+  height: calc(100vh - var(--header-h));
+  height: calc(100svh - var(--header-h));
+  overflow: hidden;
+  background: #2a2723;
+  color: #fff;
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+}
+.hero-media > img,
+.hero-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-film {
+  opacity: 0;
+}
+.hero-film.is-on {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 1.2s ease-in-out;
+}
+.hero-film.is-prev {
+  z-index: 1;
+  opacity: 1;
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(12, 11, 10, 0.78) 0%, rgba(12, 11, 10, 0.5) 32%, rgba(12, 11, 10, 0.12) 62%, rgba(12, 11, 10, 0) 80%),
+    linear-gradient(to right, rgba(12, 11, 10, 0.4) 0%, rgba(12, 11, 10, 0) 60%);
+}
+.hero-text {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  pointer-events: none;
+  padding-bottom: clamp(28px, 5vw, 64px);
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.25);
+}
+.hero .eyebrow {
+  color: rgba(255, 255, 255, 0.86);
+}
+.hero .eyebrow::before {
+  background: currentColor;
+}
+.hero .link-arrow {
+  color: #fff;
+  border-bottom-color: rgba(255, 255, 255, 0.7);
+}
+.hero .button {
+  min-height: 44px;
+  padding: 0 19px;
+  font-size: 0.875rem;
+}
+.hero .link-arrow {
+  font-size: 0.875rem;
+}
+.button-light {
+  background: #fff;
+  color: var(--ink);
+  border-color: #fff;
+  text-shadow: none;
+}
+.button-light:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+  color: var(--ink);
+}
+.hero-credit {
+  margin-top: clamp(18px, 2.5vw, 28px);
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+.hero-credit a {
+  color: #fff;
+}
+.hero-text a {
+  pointer-events: auto;
+}
+.values-band {
+  padding-top: 24px;
   padding-bottom: var(--section);
+}
+.values-band .values {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 .hero-name {
   font-size: var(--step-5);
+}
+.hero .hero-name {
+  font-size: clamp(2.6rem, 1.55rem + 5.1vw, 6.6rem);
   font-weight: 500;
   line-height: 0.92;
   letter-spacing: -0.055em;
@@ -449,11 +548,11 @@ main:focus {
   display: block;
 }
 .hero-intro {
-  margin-top: clamp(24px, 3vw, 40px);
-  font-size: var(--step-2);
+  margin-top: clamp(18px, 2.2vw, 28px);
+  font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem);
   line-height: 1.32;
   letter-spacing: -0.015em;
-  color: var(--ink-2);
+  color: rgba(255, 255, 255, 0.92);
   max-width: 30ch;
   text-wrap: pretty;
 }
@@ -462,7 +561,7 @@ main:focus {
   flex-wrap: wrap;
   align-items: center;
   gap: 16px 28px;
-  margin-top: 32px;
+  margin-top: clamp(24px, 3vw, 32px);
 }
 .values {
   display: grid;
@@ -481,32 +580,9 @@ main:focus {
   margin-right: 8px;
   font-size: 0.75rem;
 }
-.hero-media img {
-  width: 100%;
-  max-height: 80vh;
-  object-fit: cover;
-  background: #e9e7e1;
-}
-.hero-media-link {
-  display: block;
-  overflow: hidden;
-}
-.hero-media figcaption {
-  margin-top: 12px;
-  font-size: var(--step--1);
-  color: var(--muted);
-}
-.hero-media figcaption a {
-  color: var(--ink);
-}
-@media (min-width: 900px) {
-  .hero {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: clamp(40px, 6vw, 96px);
-    align-items: end;
-  }
-  .hero-media img {
-    max-height: calc(100vh - var(--header-h) - 120px);
+@media (max-width: 600px) {
+  .hero-intro {
+    font-size: 1.05rem;
   }
 }
 @media (max-width: 520px) {
@@ -1648,6 +1724,37 @@ main:focus {
   font-size: var(--step--1);
 }
 
+/* ---------- films ---------- */
+.video-frame,
+.hero-media[role="button"] {
+  position: relative;
+  cursor: pointer;
+}
+.hero-media[role="button"] {
+  position: absolute;
+}
+.video-frame:focus-visible,
+.hero-media:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #e9e7e1;
+}
+.project-hero .video-frame {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.project-hero .video-frame video {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - var(--header-h) - 32px);
+}
+
 /* ---------- lightbox ---------- */
 .lightbox {
   position: fixed;
@@ -1816,7 +1923,7 @@ main:focus {
   @keyframes hero-settle {
     from { scale: 1.12; }
   }
-  .hero-media img {
+  .hero-media > img {
     animation: hero-settle 1.8s var(--ease) backwards;
   }
   @supports (animation-timeline: scroll()) {
@@ -1848,12 +1955,14 @@ main:focus {
   }
   .rv-image .card-media,
   .rv-image > .zoom img,
+  .rv-image > .video-frame,
   .rv-image > img {
     clip-path: inset(0 0 100% 0);
     transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.15, 1) calc(var(--i, 0) * 110ms);
   }
   .rv-image.in .card-media,
   .rv-image.in > .zoom img,
+  .rv-image.in > .video-frame,
   .rv-image.in > img {
     clip-path: inset(0);
   }
@@ -1877,7 +1986,8 @@ main:focus {
   @view-transition {
     navigation: auto;
   }
-  .project-hero img {
+  .project-hero img,
+  .project-hero video {
     view-transition-name: project-image;
   }
   .site-header {
