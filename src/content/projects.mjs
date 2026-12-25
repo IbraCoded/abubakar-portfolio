@@ -56,8 +56,153 @@ function sketch({ number, slug, title, subtitle, medium, alt, image = slug, year
 
 export const projects = [
   {
-    slug: "makarantar-ji",
+    slug: "mosalasi",
     number: "01",
+    title: "Mọ́ṣáláṣí",
+    plainTitle: "Mosalasi",
+    subtitle: "House of Prayer",
+    categories: ["cultural", "practice"],
+    featured: false,
+    year: "",
+    location: "Ilorin, Kwara State, Nigeria",
+    summary:
+      "The refurbishment of a neighbourhood mosque in Ilorin — replanned around proper prayer halls and ablution, and finished in textured render, green arches and a new minaret. Designed, drawn and seen through to completion.",
+    cover: {
+      src: "mosalasi/arched-facade",
+      position: "50% 45%",
+      alt: "The completed mosque: a two-storey block in pale textured render with tall green arched recesses, two dark doors and green-framed square panels above",
+    },
+    hero: {
+      src: "mosalasi/minaret",
+      alt: "The new minaret against a clear blue sky: a green textured drum and cap with a copper crescent-and-star finial, standing on a pale square shaft with a green cornice above the parapet",
+    },
+    meta: [
+      ["Type", "Mosque refurbishment"],
+      ["Context", "Professional practice — completed"],
+      ["Location", "Ilorin, Kwara State, Nigeria"],
+      ["Status", "Built"],
+    ],
+    blocks: [
+      {
+        type: "text",
+        heading: "Overview",
+        body: [
+          "Mọ́ṣáláṣí — Yoruba for mosque — is the refurbishment of a small neighbourhood mosque in Ilorin. The building already stood and was already in use, but it had grown piecemeal: one lobby doing too many jobs, prayer spaces that were hard to tell apart, and only two bathrooms for everyone who came to pray.",
+          "The brief was to keep what worked, give the building the dignity of a place of prayer, and make it work properly for men and women alike. I took it from measured drawings of the existing building, through the redesign, to the finished mosque.",
+        ],
+      },
+      {
+        type: "split",
+        heading: "Where it started",
+        body: [
+          "The existing plan was simple: a lobby beside the stair, a male section and a female section, and a male and a female bathroom squeezed onto one side. Everything passed through the same lobby, and ablution — the washing that comes before every prayer — had nowhere of its own.",
+          "The one thing worth holding onto was the mihrab, the curved niche on the qibla wall that shows the direction of prayer. The new plan is organised around keeping it.",
+        ],
+        image: {
+          src: "mosalasi/existing-floor-plan",
+          alt: "Existing floor plan drawing, sheet A104, showing a lobby with a stair, a male section with the curved mihrab niche, a female section, and male and female bathrooms",
+          caption: "Existing floor plan · A104 · 1:75",
+        },
+      },
+      {
+        type: "split",
+        heading: "Replanning around prayer",
+        reverse: true,
+        body: [
+          "The redesign gives each part of the ritual its own place. The male prayer hall opens up to 48 m² in front of the mihrab, and the female prayer hall of 28 m² sits behind it, separated by a 1200 mm dwarf wall — divided, but within the same room and facing the same direction.",
+          "The old bathrooms become male and female ablution areas, each with its own toilet. A new wing on the far side adds two lobbies, a further ablution room and rows of WC cubicles, so worshippers can wash and enter the halls without crossing each other’s paths. New windows run along both long walls for light and cross-ventilation.",
+        ],
+        image: {
+          src: "mosalasi/proposed-floor-plan",
+          alt: "Proposed floor plan drawing, sheet A105, with a 48 square metre male prayer section and 28 square metre female prayer section separated by a dwarf wall, male and female ablution areas with toilets, a new ablution wing with lobbies and WC cubicles, and the mihrab retained",
+          caption: "Proposed floor plan · A105 · 1:75",
+        },
+      },
+      {
+        type: "text",
+        heading: "On site",
+        body: [
+          "Construction went up the way most buildings in Ilorin do: sandcrete blockwork, timber formwork for the roof slab, and bamboo scaffolding lashed around the walls. The arched recesses were formed in the blockwork before render, and the minaret was built up in stages above the parapet.",
+          "Once the shell was closed, the whole building was finished in a hand-applied textured render — the same finish on walls, minaret and recesses, so the old building and the new wing read as one.",
+        ],
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          { src: "mosalasi/progress-photos-1", alt: "Progress photos: timber formwork for the roof slab over new blockwork walls, bamboo scaffolding around the arched front, and the white-rendered entrance taking shape", caption: "Progress — structure and first render" },
+          { src: "mosalasi/progress-photos-2", alt: "Progress photos: the minaret rising inside bamboo scaffolding, the long elevation with its recessed panels, and the rendered side wall with arched window recesses", caption: "Progress — minaret and finishes" },
+        ],
+      },
+      {
+        type: "split",
+        heading: "Arches, green and texture",
+        body: [
+          "The finished mosque speaks a simple language. Tall arched recesses frame the doors and windows, picked out in green against pale, textured walls; square recessed panels sit above them on the upper storey. Green is the colour most closely tied to Islam, and here it is used sparingly — in the recesses, the cornices and the copings — so that it reads as a frame rather than a coat of paint.",
+          "Between the mosque and its neighbour, the new wing opens onto a narrow passage of steps and arched doorways that leads worshippers from the street to the ablution areas.",
+        ],
+        image: {
+          src: "mosalasi/arched-facade",
+          alt: "The completed mosque: tall green arched recesses around two dark doors, square green panels above, and steps leading to a further arched entrance in the new wing",
+          caption: "The arched front",
+        },
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          { src: "mosalasi/courtyard-passage", alt: "The passage beside the mosque, with arched recesses and doors on one side, green-painted ablution plinths on the other, and Abubakar standing on the paved floor", caption: "The passage to the ablution wing" },
+          { src: "mosalasi/render-detail-doorway", alt: "Close-up of the textured render on a wall corner beside a green recess, with a figure leaning in a doorway out of focus beyond", caption: "Render and recess" },
+        ],
+      },
+      {
+        type: "text",
+        heading: "A minaret for the street",
+        body: [
+          "The minaret is new. It rises from the parapet as a square shaft with a projecting green cornice, then a rounded green drum and cap, finished with a copper crescent and star. It is modest in height, but it marks the mosque from the surrounding rooftops and gives the building a clear identity on its street.",
+          "Even the render carries meaning up close: on the minaret it is worked in swirling patterns, while on the walls it is dragged into long horizontal strokes, so the texture changes as you look up.",
+        ],
+      },
+      {
+        type: "image",
+        size: "medium",
+        image: {
+          src: "mosalasi/textured-render",
+          alt: "Close-up of the pale green textured render, dragged into long horizontal grooves",
+          caption: "The textured render",
+        },
+      },
+      {
+        type: "text",
+        heading: "Inside",
+        body: [
+          "Inside, the mood changes. The mihrab is lined in marble-effect tiles to dado height, with a single barred window at its head that lets light fall onto the place where the imam stands. Below, the floor is covered in a green prayer carpet woven with rows of arches — each one a place for a single worshipper, and an echo of the arches on the walls outside.",
+          "A house of prayer should be calm, clear and easy to use, five times a day. That was the measure for every decision here.",
+        ],
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          { src: "mosalasi/prayer-at-the-mihrab", alt: "A man kneeling in prayer at the mihrab, lined in marble-effect tiles beneath a barred window, seen from low across the green prayer carpet", caption: "Prayer at the mihrab" },
+          { src: "mosalasi/prayer-carpet", alt: "The green prayer carpet, woven with rows of ornate arches, one for each worshipper", caption: "The prayer carpet" },
+        ],
+      },
+      {
+        type: "image",
+        size: "medium",
+        image: {
+          src: "mosalasi/title-board",
+          alt: "Presentation board titled Mọ́ṣáláṣí, House of Prayer, over a photograph of the minaret, with a white line drawing of the plan labelled Refurbishment, Ilorin",
+          caption: "Presentation board",
+        },
+      },
+    ],
+  },
+
+  {
+    slug: "makarantar-ji",
+    number: "02",
     title: "Makarantar Ji",
     subtitle: "A school for blind and sighted students",
     categories: ["cultural", "competition"],
@@ -255,7 +400,7 @@ export const projects = [
 
   {
     slug: "gidan-birji",
-    number: "02",
+    number: "03",
     title: "Gidan Birji",
     subtitle: "An earth-block home built one month at a time",
     categories: ["housing", "competition"],
@@ -433,7 +578,7 @@ export const projects = [
 
   {
     slug: "ile-akekoo",
-    number: "03",
+    number: "04",
     title: "Ilé Akẹ́kọ̀ọ́",
     plainTitle: "Ile Akekoo",
     subtitle: "Sustainable student residence",
@@ -655,7 +800,7 @@ export const projects = [
 
   {
     slug: "earth-in-motion",
-    number: "04",
+    number: "05",
     title: "Earth in Motion",
     subtitle: "A circular innovation and experience centre",
     categories: ["cultural", "competition"],
@@ -855,7 +1000,7 @@ export const projects = [
 
   {
     slug: "thirteen-670",
-    number: "05",
+    number: "06",
     title: "Thirteen / 670",
     subtitle: "Semi-detached terrace apartments",
     categories: ["housing", "practice"],
@@ -991,7 +1136,7 @@ export const projects = [
 
   {
     slug: "digital-commons",
-    number: "06",
+    number: "07",
     title: "Digital Commons",
     subtitle: "Tech hub interior redesign",
     categories: ["interior", "practice"],
@@ -1127,7 +1272,7 @@ export const projects = [
 
   {
     slug: "ufok-ibok",
-    number: "07",
+    number: "08",
     title: "Ufọk Ibọk",
     plainTitle: "Ufok Ibok",
     subtitle: "House of Medicine",
@@ -1196,7 +1341,7 @@ export const projects = [
 
   {
     slug: "ile-osa",
-    number: "08",
+    number: "09",
     title: "Ilé Ọ̀sà",
     plainTitle: "Ile Osa",
     subtitle: "House of the lagoon",
@@ -1266,7 +1411,7 @@ export const projects = [
 
   {
     slug: "makarantar-inuwa",
-    number: "09",
+    number: "10",
     title: "Makarantar Inuwa",
     subtitle: "The school of shade",
     categories: ["sketches"],
@@ -1329,7 +1474,7 @@ export const projects = [
 
   {
     slug: "ogba-pupa",
-    number: "10",
+    number: "11",
     title: "Ọgbà Pupa",
     plainTitle: "Ogba Pupa",
     subtitle: "The Red Garden",
@@ -1390,7 +1535,7 @@ export const projects = [
 
   {
     slug: "learning-threshold",
-    number: "11",
+    number: "12",
     title: "The Learning Threshold",
     subtitle: "An African contemporary educational hub",
     categories: ["sketches"],
@@ -1457,7 +1602,7 @@ export const projects = [
 
   {
     slug: "woven-opera-house",
-    number: "12",
+    number: "13",
     title: "The Woven Opera House",
     subtitle: "A 1,000-seat opera house woven like a basket",
     categories: ["sketches", "cultural"],
@@ -1573,7 +1718,7 @@ export const projects = [
 
   {
     slug: "ile-amo",
-    number: "13",
+    number: "14",
     title: "Ilé Amọ̀",
     plainTitle: "Ile Amo",
     subtitle: "The House of Clay",
@@ -1632,33 +1777,33 @@ export const projects = [
     ],
   },
 
-  sketch({ number: "14", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
+  sketch({ number: "15", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with a tall curved wall sweeping down to the ground beside a tree" }),
 
-  sketch({ number: "15", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
+  sketch({ number: "16", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with three tall arched windows beside a gridded block, drawn above hatched ground" }),
 
-  sketch({ number: "16", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
+  sketch({ number: "17", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
     alt: "Sketch of rounded window forms set into a sloping hillside" }),
 
-  sketch({ number: "17", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
+  sketch({ number: "18", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
     alt: "Pencil sketch of a circular radial plan divided into wedge-shaped rooms" }),
 
-  sketch({ number: "18", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
+  sketch({ number: "19", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
     alt: "Sketch of an S-shaped folded building form with textured surfaces" }),
 
-  sketch({ number: "19", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
+  sketch({ number: "20", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
     alt: "Sketch of a row of sail-like curved roof shells" }),
 
-  sketch({ number: "20", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "21", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tower of stacked, staggered floor plates" }),
 
-  sketch({ number: "21", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "22", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Small sketch of a tower with twisting, wave-like floor edges" }),
 
-  sketch({ number: "22", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "23", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tall ribbed, pod-shaped tower" }),
 
-  sketch({ number: "23", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
+  sketch({ number: "24", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
     alt: "Sketch of an angular corner building with annotations" }),
 ];
