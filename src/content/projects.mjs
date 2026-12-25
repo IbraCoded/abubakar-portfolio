@@ -63,7 +63,7 @@ export const projects = [
     subtitle: "House of Prayer",
     categories: ["cultural", "practice"],
     featured: false,
-    year: "",
+    year: "2025–2026",
     location: "Ilorin, Kwara State, Nigeria",
     summary:
       "The refurbishment of a neighbourhood mosque in Ilorin — replanned around proper prayer halls and ablution, and finished in textured render, green arches and a new minaret. Designed, drawn and seen through to completion.",
@@ -80,6 +80,7 @@ export const projects = [
       ["Type", "Mosque refurbishment"],
       ["Context", "Professional practice — completed"],
       ["Location", "Ilorin, Kwara State, Nigeria"],
+      ["Construction", "2025–2026"],
       ["Status", "Built"],
     ],
     blocks: [
