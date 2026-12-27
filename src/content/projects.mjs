@@ -1272,8 +1272,71 @@ export const projects = [
   // Newest first.
 
   {
-    slug: "ufok-ibok",
+    slug: "tashar-dagi",
     number: "08",
+    title: "Tashar Dagi",
+    subtitle: "The Knot Station",
+    categories: ["sketches"],
+    featured: false,
+    year: "",
+    location: "Sokoto, Nigeria",
+    summary:
+      "A railway station for Sokoto shaped by the Arewa knot — its loops become walls, arches and roof, and the star at its heart becomes a window. The knot that ties Sokoto together.",
+    cover: {
+      src: "sketches/tashar-dagi-render",
+      position: "50% 60%", // frame the card on the station rather than the sky
+      alt: "Visualisation of a railway station with a row of rising pointed roofs and broad arches edged in patterned bands, with travellers crossing a paved forecourt beside the tracks",
+    },
+    hero: {
+      src: "sketches/tashar-dagi-render",
+      alt: "Visualisation of Tashar Dagi at dusk: a line of pointed, knot-shaped roofs that rise in height towards a tall glazed gable, carried on broad white arches edged in red, blue and ochre geometric bands, with families and travellers with luggage crossing the paved forecourt, a train at the platform on the left, yellow tricycles and a flowering tree on the right",
+    },
+    meta: [
+      ["Type", "Sketch and visualisation"],
+      ["Series", "Sketch Week 22"],
+      ["Programme", "Railway station"],
+      ["Location", "Sokoto, Nigeria"],
+      ["Medium", "Pen on paper; digital visualisation"],
+    ],
+    blocks: [
+      {
+        type: "split",
+        heading: "The knot",
+        body: [
+          "The Arewa knot has long lived on palace walls and in the embroidery of the babban riga.",
+          "Sir Ahmadu Bello, Sardauna of Sokoto, made it the emblem of the North: many peoples, one knot.",
+          "Tashar Dagi brings it home, a railway station connecting the places of Sokoto to one another.",
+        ],
+        image: {
+          src: "sketches/tashar-dagi-sketch",
+          alt: "Pen sketch in a spiral notebook of a row of rising, star-centred pointed roofs over hatched arches, drawn above a cross-hatched forecourt, with a pen above and glasses below",
+          caption: "Original pen sketch",
+        },
+      },
+      {
+        type: "text",
+        heading: "From knot to building",
+        body: [
+          "The star at the knot’s heart becomes a window, set deep in the wall for shade.",
+          "Its loops become walls, arches and roof, rising and falling like a thread being pulled through.",
+          "Every line is a thread. Every journey pulls it a little tighter.",
+          "The Knot that ties Sokoto together.",
+        ],
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          { src: "sketches/tashar-dagi-board", alt: "Presentation board titled Tashar Dagi, The Knot Station, over the visualisation, with a small white drawing of the sketch labelled Sketch Week 22", caption: "Presentation board" },
+          { src: "sketches/tashar-dagi-statement", alt: "Statement board for Tashar Dagi with six short notes — the symbol, the emblem, the station, the stars, the curves and the idea — over a blurred view of the station", caption: "Statement board" },
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "ufok-ibok",
+    number: "09",
     title: "Ufọk Ibọk",
     plainTitle: "Ufok Ibok",
     subtitle: "House of Medicine",
@@ -1342,7 +1405,7 @@ export const projects = [
 
   {
     slug: "ile-osa",
-    number: "09",
+    number: "10",
     title: "Ilé Ọ̀sà",
     plainTitle: "Ile Osa",
     subtitle: "House of the lagoon",
@@ -1412,7 +1475,7 @@ export const projects = [
 
   {
     slug: "makarantar-inuwa",
-    number: "10",
+    number: "11",
     title: "Makarantar Inuwa",
     subtitle: "The school of shade",
     categories: ["sketches"],
@@ -1475,7 +1538,7 @@ export const projects = [
 
   {
     slug: "ogba-pupa",
-    number: "11",
+    number: "12",
     title: "Ọgbà Pupa",
     plainTitle: "Ogba Pupa",
     subtitle: "The Red Garden",
@@ -1536,7 +1599,7 @@ export const projects = [
 
   {
     slug: "learning-threshold",
-    number: "12",
+    number: "13",
     title: "The Learning Threshold",
     subtitle: "An African contemporary educational hub",
     categories: ["sketches"],
@@ -1603,7 +1666,7 @@ export const projects = [
 
   {
     slug: "woven-opera-house",
-    number: "13",
+    number: "14",
     title: "The Woven Opera House",
     subtitle: "A 1,000-seat opera house woven like a basket",
     categories: ["sketches", "cultural"],
@@ -1719,7 +1782,7 @@ export const projects = [
 
   {
     slug: "ile-amo",
-    number: "14",
+    number: "15",
     title: "Ilé Amọ̀",
     plainTitle: "Ile Amo",
     subtitle: "The House of Clay",
@@ -1778,33 +1841,33 @@ export const projects = [
     ],
   },
 
-  sketch({ number: "15", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
+  sketch({ number: "16", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with a tall curved wall sweeping down to the ground beside a tree" }),
 
-  sketch({ number: "16", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
+  sketch({ number: "17", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with three tall arched windows beside a gridded block, drawn above hatched ground" }),
 
-  sketch({ number: "17", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
+  sketch({ number: "18", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
     alt: "Sketch of rounded window forms set into a sloping hillside" }),
 
-  sketch({ number: "18", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
+  sketch({ number: "19", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
     alt: "Pencil sketch of a circular radial plan divided into wedge-shaped rooms" }),
 
-  sketch({ number: "19", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
+  sketch({ number: "20", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
     alt: "Sketch of an S-shaped folded building form with textured surfaces" }),
 
-  sketch({ number: "20", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
+  sketch({ number: "21", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
     alt: "Sketch of a row of sail-like curved roof shells" }),
 
-  sketch({ number: "21", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "22", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tower of stacked, staggered floor plates" }),
 
-  sketch({ number: "22", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "23", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Small sketch of a tower with twisting, wave-like floor edges" }),
 
-  sketch({ number: "23", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "24", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tall ribbed, pod-shaped tower" }),
 
-  sketch({ number: "24", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
+  sketch({ number: "25", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
     alt: "Sketch of an angular corner building with annotations" }),
 ];
