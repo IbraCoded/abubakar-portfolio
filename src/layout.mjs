@@ -11,7 +11,7 @@ const NAV = [
 ];
 
 export const MARK = raw(
-  `<svg class="mark" viewBox="96 140 1406 680" aria-hidden="true" focusable="false"><path fill="currentColor" d="M96 820 640 140h127v680H477v-90h186V270L208 820zM1502 820 958 140H831v680h290v-90H935V270l455 550z"/></svg>`
+  `<svg class="mark" viewBox="16 0 168 200" aria-hidden="true" focusable="false"><path fill="currentColor" d="M58 0H142Q184 0 184 42L184 50H16L16 42Q16 0 58 0ZM16 56H90.62L81.32 86H16ZM109.38 56H184L184 86H118.68ZM16 92H79.46L74.51 108H16ZM120.54 92H184L184 108H125.49ZM16 114H184L184 138H16ZM16 144H63.35L54.06 174H16ZM136.65 144H184L184 174H145.94ZM16 180H52.2L46 200H16ZM147.8 180H184L184 200H154Z"/></svg>`
 );
 
 const ICONS = {
@@ -85,7 +85,7 @@ ${ctx.siteUrl ? html`<meta property="og:url" content="${abs(o.path)}">` : ""}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,300..700;1,300..700&family=Ojuju:wght@400..800&display=swap">
 <link rel="stylesheet" href="/assets/styles.css?v=${v}">
 ${o.preload ? html`<link rel="preload" as="image" href="${o.preload.src}"${o.preload.srcset ? html` imagesrcset="${o.preload.srcset}" imagesizes="${o.preload.sizes}"` : ""} fetchpriority="high">` : ""}
 ${(o.jsonLd || []).map((d) => html`<script type="application/ld+json">${raw(JSON.stringify(d).replace(/</g, "\\u003c"))}</script>`)}
