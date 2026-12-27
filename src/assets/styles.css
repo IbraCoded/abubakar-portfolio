@@ -1,22 +1,27 @@
 /* =====================================================================
    Abubakar Adeshina — portfolio
-   Light, editorial, image-first. One family (Inter), one accent (the
-   navy of the AD monogram), white paper.
+   Light, editorial, image-first. Brand 2027: Epilogue for text, Ojuju for display,
+   Laterite accent, Kiln ink, white paper.
    ===================================================================== */
 
 :root {
+  /* Brand 2027 — Harmattan #E9DFCF, Laterite #9E3D22, Kiln #2A1A14, Ochre #D19A3F, Indigo #27365A */
   --bg: #ffffff;
   --surface: #ffffff;
-  --ink: #1b1b1a;
-  --ink-2: #3f3e3a;
-  --muted: #64625c;
-  --line: #dcd9d0;
-  --line-strong: #bdb9ad;
-  --line-field: #8a877f; /* form field underline: 3.6:1 on white */
-  --accent: #1e3a8c;
-  --accent-soft: #e6e9f3;
+  --ink: #2a1a14; /* Kiln */
+  --ink-2: #4a3a32;
+  --muted: #6e6058;
+  --line: #e3d6c1;
+  --line-strong: #c9b89c;
+  --line-field: #8f7f6f; /* form field underline */
+  --accent: #9e3d22; /* Laterite */
+  --accent-soft: #f4e6dc;
+  --harmattan: #e9dfcf;
+  --ochre: #d19a3f;
+  --indigo: #27365a;
 
-  --font: "Inter", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font: "Epilogue", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-display: "Ojuju", "Epilogue", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --wrap: 1440px;
   --gutter: clamp(16px, 4vw, 56px);
@@ -311,9 +316,14 @@ main:focus {
   flex: none;
 }
 .brand-name {
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.site-header .mark {
+  color: var(--accent);
 }
 .site-nav ul {
   display: flex;
@@ -539,10 +549,10 @@ main:focus {
 }
 .hero .hero-name {
   font-size: clamp(2.6rem, 1.55rem + 5.1vw, 6.6rem);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.055em;
-  margin-left: -0.05em;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  margin-left: -0.03em;
 }
 .hero-name span {
   display: block;
@@ -613,7 +623,7 @@ main:focus {
 }
 .card-media {
   overflow: hidden;
-  background: #e9e7e1;
+  background: #e9dfcf;
 }
 .card-media img {
   width: 100%;
@@ -847,15 +857,24 @@ main:focus {
 
 /* ---------- footer ---------- */
 .site-footer {
+  position: relative;
   background: var(--ink);
-  color: #e9e7e1;
-  padding-top: 64px;
+  color: var(--harmattan);
+  padding-top: calc(64px + 14px);
+}
+.site-footer::before {
+  /* strata band from the brand pack */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14px;
+  background: url("/images/branding/strata-band.svg") center / cover;
 }
 .site-footer .muted {
-  color: #a9a69d;
+  color: #b9a998;
 }
 .site-footer .mark {
-  color: #e9e7e1;
+  color: #d9704a; /* Laterite for dark backgrounds, from the brand pack */
 }
 .footer-grid {
   display: grid;
@@ -876,7 +895,7 @@ main:focus {
   align-items: center;
   min-height: 40px;
   text-decoration: none;
-  color: #e9e7e1;
+  color: #e9dfcf;
 }
 .footer-nav a:hover,
 .footer-email:hover,
@@ -904,7 +923,7 @@ main:focus {
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  color: #e9e7e1;
+  color: #e9dfcf;
   text-decoration: none;
 }
 .back-to-top:hover {
@@ -1742,7 +1761,7 @@ main:focus {
   display: block;
   width: 100%;
   height: auto;
-  background: #e9e7e1;
+  background: #e9dfcf;
 }
 .project-hero .video-frame {
   width: fit-content;
@@ -1870,6 +1889,31 @@ main:focus {
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ---------- brand display type (Ojuju) ---------- */
+.hero-name,
+.page-title,
+.section-title,
+.cta-title,
+.card-title,
+.pager-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+.hero-name {
+  font-weight: 700;
+  line-height: 0.98;
+}
+.page-title,
+.cta-title {
+  font-weight: 700;
+  line-height: 1.04;
+}
+.section-title,
+.card-title,
+.pager-title {
+  font-weight: 600;
 }
 
 /* ---------- motion ----------
