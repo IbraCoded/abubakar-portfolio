@@ -1743,6 +1743,65 @@ main:focus {
   font-size: var(--step--1);
 }
 
+/* ---------- brand cursor ----------
+   site.js adds .has-cursor only for a mouse or trackpad, so touch screens and
+   no-JavaScript visits keep the normal cursor. Text fields keep the text cursor. */
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+.has-cursor input,
+.has-cursor textarea,
+.has-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  /* large enough for the mark's stripes to read */
+  width: 20px;
+  height: 23.8px;
+  pointer-events: none;
+  color: var(--accent); /* Laterite */
+  /* a hairline halo keeps the mark visible over busy photographs */
+  filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.95)) drop-shadow(0 1px 1.5px rgba(42, 26, 20, 0.25));
+  transition: color 0.14s ease-out, filter 0.14s ease-out, opacity 0.14s ease-out;
+  will-change: transform;
+}
+.cursor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  transition: transform 0.14s ease-out;
+}
+.cursor.is-light {
+  color: var(--harmattan);
+  filter: drop-shadow(0 0 0.6px rgba(42, 26, 20, 0.6)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+.cursor.is-link svg {
+  transform: scale(1.18);
+}
+.cursor.is-down svg {
+  transform: scale(0.88);
+}
+.cursor.is-hidden {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor,
+  .cursor svg {
+    transition: none;
+  }
+}
+@media print {
+  .cursor {
+    display: none;
+  }
+}
+
 /* ---------- films ---------- */
 .video-frame,
 .hero-media[role="button"] {
