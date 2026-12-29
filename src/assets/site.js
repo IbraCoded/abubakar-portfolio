@@ -6,6 +6,50 @@
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- brand cursor: the A mark, light over dark areas (mouse and trackpad only) ---------- */
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (finePointer.matches) {
+    // Dark areas switch the mark to Harmattan; light buttons inside them switch it back.
+    const DARK = ".hero, .site-footer, .lightbox, [data-cursor='light']";
+    const LIGHT = ".button-light, [data-cursor='dark']";
+    const INTERACTIVE = "a, button, [role='button'], label, summary, select";
+    const cursor = document.createElement("div");
+    cursor.className = "cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    cursor.innerHTML = `<svg viewBox="16 0 168 200" focusable="false" shape-rendering="geometricPrecision"><path fill="currentColor" d="M58 0H142Q184 0 184 42L184 50H16L16 42Q16 0 58 0ZM16 56H90.62L81.32 86H16ZM109.38 56H184L184 86H118.68ZM16 92H79.46L74.51 108H16ZM120.54 92H184L184 108H125.49ZM16 114H184L184 138H16ZM16 144H63.35L54.06 174H16ZM136.65 144H184L184 174H145.94ZM16 180H52.2L46 200H16ZM147.8 180H184L184 200H154Z"/></svg>`;
+    document.body.appendChild(cursor);
+    document.documentElement.classList.add("has-cursor");
+
+    let x = -100;
+    let y = -100;
+    let frame = 0;
+    const place = () => {
+      frame = 0;
+      cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    };
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+        x = e.clientX;
+        y = e.clientY;
+        if (!frame) frame = requestAnimationFrame(place);
+        const t = e.target instanceof Element ? e.target : null;
+        const onDark = !!t && !!t.closest(DARK) && !t.closest(LIGHT);
+        cursor.classList.toggle("is-light", onDark);
+        // films are click-to-pause surfaces, but too large to count as links
+        const link = t && t.closest(INTERACTIVE);
+        cursor.classList.toggle("is-link", !!link && !link.matches(".hero-media, [data-video]"));
+        cursor.classList.remove("is-hidden");
+      },
+      { passive: true }
+    );
+    document.addEventListener("pointerdown", () => cursor.classList.add("is-down"));
+    document.addEventListener("pointerup", () => cursor.classList.remove("is-down"));
+    document.documentElement.addEventListener("mouseleave", () => cursor.classList.add("is-hidden"));
+    window.addEventListener("blur", () => cursor.classList.add("is-hidden"));
+  }
+
   /* ---------- header border on scroll ---------- */
   const header = $("[data-header]");
   if (header) {
