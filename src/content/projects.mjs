@@ -1272,8 +1272,100 @@ export const projects = [
   // Newest first.
 
   {
-    slug: "tashar-dagi",
+    slug: "fila-ati-gele",
     number: "08",
+    title: "Fìlà àti Gèlè",
+    plainTitle: "Fila ati Gele",
+    subtitle: "The Cap and the Headwrap",
+    categories: ["sketches"],
+    featured: false,
+    year: "",
+    location: "Osun State, Nigeria",
+    summary:
+      "A family compound in Osun State with homes shaped by what Yoruba men and women wear on their heads — the fìlà and the gèlè — in 3D-printed earth.",
+    cover: {
+      src: "sketches/fila-ati-gele-dusk",
+      position: "50% 55%", // frame the card on the two houses
+      alt: "Dusk visualisation of two round white earth houses, one under a dark folded cap-like roof and one under a layered copper roof, joined by a bamboo walkway, with a family seated under a tree",
+    },
+    hero: {
+      src: "sketches/fila-ati-gele-dusk",
+      alt: "Dusk visualisation of Fìlà àti Gèlè: a round white 3D-printed earth house under a dark shingled roof with one lit fold, beside a smaller house under layered copper roofs with daylight glowing between the layers, both with oval windows and patterned screen blocks around arched doors, joined by a bamboo solar walkway, with a family seated on a bench under a tree",
+    },
+    meta: [
+      ["Type", "Sketch and visualisation"],
+      ["Series", "Sketch Week 23"],
+      ["Programme", "Family compound"],
+      ["Location", "Osun State, Nigeria"],
+      ["Medium", "Pen on paper; digital visualisation"],
+    ],
+    blocks: [
+      {
+        type: "split",
+        heading: "Form from headwear",
+        body: [
+          "This week I sketched a family compound in Osun State, with homes shaped by what Yoruba men and women wear on their heads.",
+          "The man’s house takes the fìlà: a soft dome with one fold, opened up to let light in and heat out. The woman’s house takes the gèlè: layers wrapped around each other, with daylight between them.",
+        ],
+        image: {
+          src: "sketches/fila-ati-gele-sketch",
+          alt: "Pen sketch of two round thatched houses with oval window eyes and arched doors, one with a folded roof and one with layered roofs, either side of a tree, with a pen above and glasses below",
+          caption: "Original pen sketch",
+        },
+      },
+      {
+        type: "text",
+        heading: "Houses with faces",
+        body: [
+          "The door is the mouth and the windows are the eyes, so each home resembles its owner. The walls are white (funfun). Yoruba patterns rise to the height of the door, dark (dudu) for him and red (pupa) for her.",
+        ],
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          { src: "sketches/fila-ati-gele-gate", alt: "A man’s house seen through the open compound gate: a white printed-earth drum under a dark domed roof, with oval windows above an arched timber door and bands of dark patterned screen blocks, and two men greeting on the path", caption: "The fìlà house by the gate" },
+          { src: "sketches/fila-ati-gele-courtyard", alt: "Three women’s houses under layered copper gèlè roofs around a sandy courtyard, with red patterned bands, a curved earth bench under a large tree, children playing football and adults talking", caption: "The gèlè houses around the courtyard" },
+        ],
+      },
+      {
+        type: "split",
+        heading: "One family, one compound",
+        reverse: true,
+        body: [
+          "The father and his grown sons live near the gate. The wives and young children live behind, around a shared courtyard. Shaded solar bridges link every home.",
+          "The walls are still earth, but now 3D-printed. The patterns are still ours, but now they let in the breeze. We remember our history, and we develop from it.",
+          "Remember the past. Build beyond it.",
+        ],
+        image: {
+          src: "sketches/fila-ati-gele-aerial",
+          alt: "Aerial view of the walled circular compound: three dark-roofed houses near the gate and three copper-roofed houses behind, around a courtyard with a central tree, linked by curved solar-panel walkways",
+          caption: "The compound from above",
+        },
+      },
+      {
+        type: "image",
+        size: "wide",
+        image: {
+          src: "sketches/fila-ati-gele-walkway",
+          alt: "A man walking along a shaded walkway of bundled bamboo arches roofed with solar panels, beside the dark patterned screen blocks of a house, towards a copper-roofed house",
+          caption: "The solar bridge",
+        },
+      },
+      {
+        type: "gallery",
+        columns: 2,
+        images: [
+          { src: "sketches/fila-ati-gele-board", alt: "Presentation board titled Fìlà àti Gèlè, The Cap and the Headwrap, over a visualisation of a couple in traditional dress walking between the two houses, with a small white drawing of the sketch labelled Sketch Week 23", caption: "Presentation board" },
+          { src: "sketches/fila-ati-gele-statement", alt: "Statement board for Fìlà àti Gèlè with the design description over a blurred view of the houses", caption: "Statement board" },
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "tashar-dagi",
+    number: "09",
     title: "Tashar Dagi",
     subtitle: "The Knot Station",
     categories: ["sketches"],
@@ -1336,7 +1428,7 @@ export const projects = [
 
   {
     slug: "ufok-ibok",
-    number: "09",
+    number: "10",
     title: "Ufọk Ibọk",
     plainTitle: "Ufok Ibok",
     subtitle: "House of Medicine",
@@ -1405,7 +1497,7 @@ export const projects = [
 
   {
     slug: "ile-osa",
-    number: "10",
+    number: "11",
     title: "Ilé Ọ̀sà",
     plainTitle: "Ile Osa",
     subtitle: "House of the lagoon",
@@ -1475,7 +1567,7 @@ export const projects = [
 
   {
     slug: "makarantar-inuwa",
-    number: "11",
+    number: "12",
     title: "Makarantar Inuwa",
     subtitle: "The school of shade",
     categories: ["sketches"],
@@ -1538,7 +1630,7 @@ export const projects = [
 
   {
     slug: "ogba-pupa",
-    number: "12",
+    number: "13",
     title: "Ọgbà Pupa",
     plainTitle: "Ogba Pupa",
     subtitle: "The Red Garden",
@@ -1599,7 +1691,7 @@ export const projects = [
 
   {
     slug: "learning-threshold",
-    number: "13",
+    number: "14",
     title: "The Learning Threshold",
     subtitle: "An African contemporary educational hub",
     categories: ["sketches"],
@@ -1666,7 +1758,7 @@ export const projects = [
 
   {
     slug: "woven-opera-house",
-    number: "14",
+    number: "15",
     title: "The Woven Opera House",
     subtitle: "A 1,000-seat opera house woven like a basket",
     categories: ["sketches", "cultural"],
@@ -1782,7 +1874,7 @@ export const projects = [
 
   {
     slug: "ile-amo",
-    number: "15",
+    number: "16",
     title: "Ilé Amọ̀",
     plainTitle: "Ile Amo",
     subtitle: "The House of Clay",
@@ -1841,33 +1933,33 @@ export const projects = [
     ],
   },
 
-  sketch({ number: "16", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
+  sketch({ number: "17", slug: "curved-wall-house", title: "Curved Wall House", subtitle: "Form study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with a tall curved wall sweeping down to the ground beside a tree" }),
 
-  sketch({ number: "17", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
+  sketch({ number: "18", slug: "arched-facade", title: "Arched Facade", subtitle: "Facade study", medium: "Ballpoint on paper",
     alt: "Blue ballpoint sketch of a building with three tall arched windows beside a gridded block, drawn above hatched ground" }),
 
-  sketch({ number: "18", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
+  sketch({ number: "19", slug: "earth-sheltered-forms", title: "Earth-Sheltered Forms", subtitle: "Landscape study", medium: "Pen on paper",
     alt: "Sketch of rounded window forms set into a sloping hillside" }),
 
-  sketch({ number: "19", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
+  sketch({ number: "20", slug: "radial-plan", title: "Radial Plan", subtitle: "Plan study", medium: "Pencil on paper",
     alt: "Pencil sketch of a circular radial plan divided into wedge-shaped rooms" }),
 
-  sketch({ number: "20", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
+  sketch({ number: "21", slug: "folded-form", title: "Folded Form", subtitle: "Form study", medium: "Pen on paper",
     alt: "Sketch of an S-shaped folded building form with textured surfaces" }),
 
-  sketch({ number: "21", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
+  sketch({ number: "22", slug: "sail-roofs", title: "Sail Roofs", subtitle: "Roof study", medium: "Pen on paper",
     alt: "Sketch of a row of sail-like curved roof shells" }),
 
-  sketch({ number: "22", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "23", slug: "stacked-tower", title: "Stacked Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tower of stacked, staggered floor plates" }),
 
-  sketch({ number: "23", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "24", slug: "twisting-tower", title: "Twisting Tower", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Small sketch of a tower with twisting, wave-like floor edges" }),
 
-  sketch({ number: "24", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
+  sketch({ number: "25", slug: "ribbed-pod", title: "Ribbed Pod", subtitle: "Tower study", medium: "Pen on paper",
     alt: "Sketch of a tall ribbed, pod-shaped tower" }),
 
-  sketch({ number: "25", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
+  sketch({ number: "26", slug: "corner-building", title: "Corner Building", subtitle: "Massing study", medium: "Pen on paper",
     alt: "Sketch of an angular corner building with annotations" }),
 ];
